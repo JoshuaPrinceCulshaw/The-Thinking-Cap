@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Thinking Cap</title>
+<meta name="description" content="Short pieces from good creators, then a few friendly questions. Private to this phone.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thinking Cap">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#F7F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19140F" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/hyperbonnard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The Thinking Cap: styles. Every colour, size and space comes from the brand guidelines (v1.0). */
+@font-face{font-family:'Hyperbonnard';src:url(fonts/hyperbonnard.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Roboto';src:url(fonts/roboto-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';src:url(fonts/roboto-500.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';src:url(fonts/roboto-ext-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'Roboto';src:url(fonts/roboto-ext-500.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:'TC Noto Arabic';src:url(fonts/noto-arabic.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'TC Noto SC';src:url(fonts/noto-sc.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'TC Noto JP';src:url(fonts/noto-jp.woff2) format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#F7F1E7;--surface:#FFFCF6;--hairline:#DAD4CB;--text:#2A231E;--text2:#665A4F;--brand:#6A4A2F;
+  --reward:#EDB35B;--onreward:#2A231E;--lettering:#1C1610;--error:#A23B2C;--success:#3E6A3B;
+  --display:'Hyperbonnard','Roboto',system-ui,sans-serif;
+  --sans:'Roboto','TC Noto Arabic',-apple-system,system-ui,sans-serif;
+  --m:20px;--r-input:12px;--r-card:14px;--r-sheet:22px;--ease:cubic-bezier(.2,.7,.2,1);--dur:280ms;
+  --tabh:64px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#19140F;--surface:#251E18;--hairline:#3C362F;--text:#F3E8D7;--text2:#BBAC98;--brand:#DCBC8D;
+  --reward:#F2BF69;--onreward:#19140F;--lettering:#F2BF69;--error:#F2957F;--success:#A4CB97;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#19140F;--surface:#251E18;--hairline:#3C362F;--text:#F3E8D7;--text2:#BBAC98;--brand:#DCBC8D;
+  --reward:#F2BF69;--onreward:#19140F;--lettering:#F2BF69;--error:#F2957F;--success:#A4CB97;color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text)}
+body{font-family:var(--sans);font-size:17px;line-height:26px;-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+:lang(zh) .native,.native:lang(zh){font-family:'Roboto','TC Noto SC','PingFang SC',sans-serif}
+:lang(ja) .native,.native:lang(ja){font-family:'Roboto','TC Noto JP','Hiragino Sans',sans-serif}
+.native[dir=rtl]{font-family:'TC Noto Arabic','Geeza Pro',sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--brand)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Type hierarchy (page 11) ---------- */
+.t-main{font-family:var(--display);font-weight:400;font-size:30px;line-height:34px;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.t-sub{font-family:var(--display);font-weight:400;font-size:24px;line-height:27px;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 0;color:var(--brand)}
+.t-title{font-family:var(--sans);font-weight:500;font-size:19px;line-height:21px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.t-body{font-size:17px;line-height:26px;margin:0}
+.t-cap{font-size:13px;line-height:18px;letter-spacing:.015em;color:var(--text2);margin:0}
+.t-body+.t-body{margin-top:17px}
+.gap-32{margin-top:32px}.gap-24{margin-top:24px}.gap-16{margin-top:16px}.gap-12{margin-top:12px}.gap-8{margin-top:8px}
+
+/* ---------- Layout ---------- */
+#app{min-height:100%}
+.screen{min-height:100dvh;padding:calc(var(--sat) + 16px) var(--m) calc(var(--tabh) + var(--sab) + 32px)}
+.screen.no-tabs{padding-bottom:calc(var(--sab) + 32px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.head .mark{width:32px;height:32px;flex:none}
+.mark svg,.mark-big svg{display:block;width:100%;height:100%}
+.mark-big{width:120px;height:120px;margin:0 auto}
+.lettering{display:block;color:var(--lettering);width:156px;max-width:100%}
+.lettering svg{display:block;width:100%;height:auto}
+/* Stacked lockup: lettering 1.25x the mark's width; gap a fifth of the mark (page 5). */
+.lockup{display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:12vh}
+.lockup .lettering{width:150px}
+.center{text-align:center}
+.pagehead{margin-top:16px}
+
+/* ---------- Pills, progress ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--hairline);font-size:13px;line-height:18px;color:var(--text2);white-space:nowrap;background:transparent}
+.pill.on{border-color:var(--brand);color:var(--brand);font-weight:500}
+.pill.win{background:var(--reward);border-color:var(--reward);color:var(--onreward);font-weight:500}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.bar{height:6px;border-radius:999px;background:var(--hairline);overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width var(--dur) var(--ease)}
+.bar.win>i{background:var(--reward)}
+
+/* ---------- Cards ---------- */
+.list{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:16px;display:block;width:100%;text-align:left}
+button.card{cursor:pointer}
+.card.piece{padding:0;overflow:hidden;position:relative}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--hairline);border-radius:var(--r-card) var(--r-card) 0 0}
+.thumb.article{display:flex;align-items:flex-end;padding:16px;aspect-ratio:auto;min-height:96px;border-radius:var(--r-card) var(--r-card) 0 0;border-bottom:1px solid var(--hairline);background:var(--bg)}
+.piece .body{padding:16px}
+.piece .t-title{margin-top:0}
+.piece .t-cap{margin-top:8px}
+.piece.done{opacity:.62}
+.piece .state{position:absolute;top:12px;right:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--hairline);font-size:13px;line-height:18px;color:var(--text2);background:var(--surface)}
+.tag.win{background:var(--reward);color:var(--onreward);border-color:var(--reward)}
+.section-label{margin-top:32px}
+.empty{padding:24px 16px;text-align:center}
+
+/* ---------- Buttons ---------- */
+.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:12px 16px;border-radius:var(--r-input);border:1px solid var(--brand);background:var(--brand);color:var(--surface);font-weight:500;font-size:17px;cursor:pointer;transition:opacity var(--dur) var(--ease)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.quiet{background:transparent;border-color:var(--hairline);color:var(--text)}
+.btn:disabled{opacity:.45}
+.btn-row{display:flex;gap:12px;margin-top:24px}
+.btn-row .btn{flex:1}
+.link{background:none;border:0;padding:12px 0;min-height:44px;color:var(--brand);font-size:17px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.iconbtn{width:44px;height:44px;border-radius:999px;border:1px solid var(--hairline);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Inputs ---------- */
+.field{display:block;margin-top:16px}
+.field span{display:block;font-size:13px;line-height:18px;color:var(--text2);margin-bottom:6px}
+.input,textarea.input{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--r-input);border:1px solid var(--hairline);background:var(--surface);font-size:17px;line-height:24px;outline:none}
+textarea.input{min-height:110px;resize:vertical}
+.input:focus{border-color:var(--brand)}
+.seg{display:flex;border:1px solid var(--hairline);border-radius:var(--r-input);overflow:hidden;background:var(--surface)}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;font-size:15px;color:var(--text2);cursor:pointer;padding:4px}
+.seg button+button{border-left:1px solid var(--hairline)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--surface)}
+
+/* ---------- Tab bar ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--hairline);padding:6px 4px calc(6px + var(--sab))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;border:0;background:none;color:var(--text2);font-size:11px;line-height:14px;cursor:pointer;padding:4px 0}
+.tabs button[aria-current=page]{color:var(--text)}
+.tabs button[aria-current=page] .icon{stroke:var(--brand)}
+
+/* ---------- Sheets and overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:rise var(--dur) var(--ease)}
+.overlay .inner{padding:calc(var(--sat) + 12px) var(--m) calc(var(--sab) + 40px);max-width:680px;margin:0 auto}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(25,20,15,.45);display:flex;align-items:flex-end;animation:fade var(--dur) var(--ease)}
+.sheet{width:100%;max-height:88dvh;overflow-y:auto;background:var(--surface);border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:20px var(--m) calc(var(--sab) + 24px);animation:rise var(--dur) var(--ease)}
+.sheet .grab{width:40px;height:5px;border-radius:999px;background:var(--hairline);margin:0 auto 16px}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--tabh) + var(--sab) + 16px);z-index:60;background:var(--text);color:var(--bg);border-radius:var(--r-input);padding:12px 16px;font-size:15px;line-height:22px;animation:rise var(--dur) var(--ease)}
+
+/* ---------- Player ---------- */
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-card);overflow:hidden;background:#000;margin-top:16px}
+.player iframe,.player button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player button{padding:0;cursor:pointer;background:#000}
+.player img{width:100%;height:100%;object-fit:cover;display:block}
+.player .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:999px;background:rgba(25,20,15,.72);display:flex;align-items:center;justify-content:center}
+.player .play svg{width:28px;height:28px;fill:#F3E8D7;margin-left:4px}
+
+/* ---------- Questions (page 13) ---------- */
+.qcard{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:16px;margin-top:24px}
+.qcount{display:flex;justify-content:space-between;align-items:center}
+.qtext{margin-top:12px;font-size:17px;line-height:26px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opt{display:block;width:100%;text-align:left;min-height:50px;padding:12px 14px;border-radius:var(--r-input);border:1px solid var(--hairline);background:var(--bg);font-size:17px;line-height:24px;cursor:pointer;transition:background var(--dur) var(--ease)}
+.opt.right{background:var(--reward);border-color:var(--reward);color:var(--onreward)}
+.opt.wrong{border:1.5px dashed var(--text2);background:transparent}
+.opt.dim{opacity:.55}
+.feedback{margin-top:12px;font-size:17px;line-height:26px}
+.feedback b{font-weight:500}
+.model{margin-top:12px;padding:12px 14px;border-radius:var(--r-input);background:var(--bg);border:1px solid var(--hairline)}
+.model mark{background:var(--reward);color:var(--onreward);border-radius:4px;padding:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--hairline);background:var(--bg);font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+.grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.grade .btn{font-size:15px;min-height:50px;padding:8px}
+.donebox{text-align:center;padding:24px 0 8px}
+.points{font-family:var(--sans);font-weight:500;font-size:24px;line-height:27px}
+.ptswin{display:inline-block;background:var(--reward);color:var(--onreward);border-radius:999px;padding:6px 16px;font-weight:500}
+
+/* ---------- Source card ---------- */
+.src{margin-top:16px}
+.src dl{margin:0}
+.src dt{font-size:13px;line-height:18px;color:var(--text2);margin-top:12px}
+.src dd{margin:2px 0 0}
+.src summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.src summary::-webkit-details-marker{display:none}
+.src summary .icon{transition:transform var(--dur) var(--ease)}
+.src[open] summary .icon{transform:rotate(90deg)}
+
+/* ---------- Swipe deck ---------- */
+.deck{position:relative;height:min(420px,56dvh);margin-top:24px}
+.swipe{position:absolute;inset:0;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-sheet);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.swipe.behind{transform:scale(.96) translateY(10px);opacity:.7}
+.swipe .t-main{font-size:30px}
+.swipe .stamp{position:absolute;top:20px;padding:6px 12px;border-radius:999px;font-weight:500;font-size:15px;opacity:0;transition:opacity 120ms}
+.swipe .stamp.like{right:20px;border:1.5px solid var(--brand);color:var(--brand)}
+.swipe .stamp.nope{left:20px;border:1.5px dashed var(--text2);color:var(--text2)}
+.swipe .stamp.love{left:50%;transform:translateX(-50%);background:var(--reward);color:var(--onreward)}
+.deck-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+
+/* ---------- Practice ---------- */
+.flash{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-sheet);padding:24px 20px;margin-top:24px;min-height:260px;display:flex;flex-direction:column}
+.native{font-size:28px;line-height:40px;margin:8px 0 0}
+.say{font-size:17px;color:var(--text2);margin-top:4px}
+.cloze .gapw{display:inline-block;min-width:2.2em;border-bottom:1.5px solid var(--text2);color:transparent}
+.verse{white-space:pre-line;font-size:19px;line-height:30px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hairline)}
+.kv:first-child{border-top:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--hairline)}
+.row:first-child{border-top:0}
+.row .grow{flex:1;min-width:0}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat .card{text-align:center;padding:12px 8px}
+.stat b{display:block;font-family:var(--sans);font-size:24px;line-height:27px;font-weight:500}
+
+/* ---------- Motion: the blink ---------- */
+.tc-eyes{transform-box:fill-box;transform-origin:center}
+.blink .tc-eyes{animation:blink 520ms var(--ease) 300ms 1}
+@keyframes blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<template id="tpl-mark-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566.25 566.25" aria-hidden="true" focusable="false"><defs><clipPath id="mlc0"><path clip-rule="nonzero" d="M 0 0 L 566.242188 0 L 566.242188 566.242188 L 0 566.242188 Z M 0 0 " /></clipPath><clipPath id="mlc1"><path clip-rule="nonzero" d="M 0 0 L 566.242188 0 L 566.242188 566.242188 L 0 566.242188 Z M 0 0 " /></clipPath><clipPath id="mlc2"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc3"><path clip-rule="nonzero" d="M 60 217 L 506 217 L 506 566.242188 L 60 566.242188 Z M 60 217 " /></clipPath><clipPath id="mlc4"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc5"><path clip-rule="nonzero" d="M 90 61 L 476 61 L 476 331 L 90 331 Z M 90 61 " /></clipPath><clipPath id="mlc6"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc7"><path clip-rule="nonzero" d="M 289 233 L 378 233 L 378 271 L 289 271 Z M 289 233 " /></clipPath><clipPath id="mlc8"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc9"><path clip-rule="nonzero" d="M 335 236 L 364 236 L 364 270 L 335 270 Z M 335 236 " /></clipPath><clipPath id="mlc10"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc11"><path clip-rule="nonzero" d="M 188 233 L 277 233 L 277 271 L 188 271 Z M 188 233 " /></clipPath><clipPath id="mlc12"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mlc13"><path clip-rule="nonzero" d="M 234 236 L 264 236 L 264 270 L 234 270 Z M 234 236 " /></clipPath><clipPath id="mlc14"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath></defs><g clip-path="url(#mlc1)"><g clip-path="url(#mlc2)"><path fill-rule="evenodd" fill="rgb(78.431702%, 56.863403%, 23.136902%)" fill-opacity="1" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 14.976562 C 430.964844 14.976562 551.074219 135.085938 551.074219 283.027344 C 551.074219 430.964844 430.964844 551.074219 283.027344 551.074219 C 135.085938 551.074219 14.976562 430.964844 14.976562 283.027344 C 14.976562 135.085938 135.085938 14.976562 283.027344 14.976562 Z M 283.027344 14.976562 " /></g></g><g clip-path="url(#mlc3)"><g clip-path="url(#mlc4)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 123.109375 230.316406 L 162.917969 324.890625 L 96.027344 305.535156 L 60.128906 526.359375 L 60.128906 620.074219 L 274.242188 671.917969 L 505.921875 631.644531 L 499.207031 474.261719 L 469.351562 323.359375 L 388.199219 348.75 L 408.796875 220.300781 L 311.273438 217.355469 Z M 123.109375 230.316406 " /></g></g><g clip-path="url(#mlc5)"><g clip-path="url(#mlc6)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 454.265625 267.34375 L 475.703125 254.710938 L 465.09375 230.851562 L 381.480469 188.144531 L 347.195312 88.890625 L 293.058594 61.824219 L 218.269531 74.253906 L 199.421875 63.628906 L 171.351562 68.039062 L 171.351562 93.105469 L 122.628906 121.773438 L 90.347656 172.503906 L 109.996094 246.492188 L 136.863281 293.410156 L 171.351562 293.410156 L 203.03125 280.195312 L 227.894531 310.652344 L 288.046875 330.503906 L 341.582031 321.078125 L 384.488281 271.152344 L 413.964844 254.710938 Z M 454.265625 267.34375 " /></g></g><g class="tc-eyes"><g clip-path="url(#mlc7)"><g clip-path="url(#mlc8)"><path fill-rule="evenodd" fill="rgb(100%, 96.078491%, 89.804077%)" fill-opacity="1" d="M 377.21875 252.96875 C 377.21875 252.96875 357.292969 238.757812 347.328125 235.914062 C 337.410156 233.085938 327.097656 233.074219 317.4375 235.914062 C 307.9375 238.710938 289.371094 252.96875 289.371094 252.96875 C 289.371094 252.96875 305.828125 266.441406 314.28125 268.539062 C 324.742188 271.132812 341.652344 271.132812 352.144531 268.539062 C 360.652344 266.433594 377.21875 252.96875 377.21875 252.96875 Z M 377.21875 252.96875 " /></g></g><g clip-path="url(#mlc9)"><g clip-path="url(#mlc10)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 351.058594 237.035156 C 358.945312 237.84375 364.59375 245.839844 363.667969 254.882812 C 362.742188 263.921875 355.589844 270.609375 347.707031 269.800781 C 339.824219 268.996094 334.175781 261 335.097656 251.957031 C 336.023438 242.914062 343.175781 236.230469 351.058594 237.035156 Z M 351.058594 237.035156 " /></g></g><g clip-path="url(#mlc11)"><g clip-path="url(#mlc12)"><path fill-rule="evenodd" fill="rgb(100%, 96.078491%, 89.804077%)" fill-opacity="1" d="M 276.675781 252.96875 C 276.675781 252.96875 256.75 238.757812 246.785156 235.914062 C 236.871094 233.085938 226.554688 233.074219 216.894531 235.914062 C 207.394531 238.710938 188.832031 252.96875 188.832031 252.96875 C 188.832031 252.96875 205.285156 266.441406 213.742188 268.539062 C 224.203125 271.132812 241.113281 271.132812 251.601562 268.539062 C 260.113281 266.433594 276.675781 252.96875 276.675781 252.96875 Z M 276.675781 252.96875 " /></g></g><g clip-path="url(#mlc13)"><g clip-path="url(#mlc14)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 250.519531 237.035156 C 258.402344 237.84375 264.050781 245.839844 263.125 254.882812 C 262.199219 263.921875 255.050781 270.609375 247.167969 269.800781 C 239.28125 268.996094 233.632812 261 234.558594 251.957031 C 235.484375 242.914062 242.636719 236.230469 250.519531 237.035156 Z M 250.519531 237.035156 " /></g></g></g></svg></template>
+<template id="tpl-mark-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566.25 566.25" aria-hidden="true" focusable="false"><defs><clipPath id="mdc0"><path clip-rule="nonzero" d="M 0 0 L 566.242188 0 L 566.242188 566.242188 L 0 566.242188 Z M 0 0 " /></clipPath><clipPath id="mdc1"><path clip-rule="nonzero" d="M 0 0 L 566.242188 0 L 566.242188 566.242188 L 0 566.242188 Z M 0 0 " /></clipPath><clipPath id="mdc2"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc3"><path clip-rule="nonzero" d="M 60 217 L 506 217 L 506 566.242188 L 60 566.242188 Z M 60 217 " /></clipPath><clipPath id="mdc4"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc5"><path clip-rule="nonzero" d="M 90 61 L 476 61 L 476 331 L 90 331 Z M 90 61 " /></clipPath><clipPath id="mdc6"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc7"><path clip-rule="nonzero" d="M 289 233 L 378 233 L 378 271 L 289 271 Z M 289 233 " /></clipPath><clipPath id="mdc8"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc9"><path clip-rule="nonzero" d="M 335 236 L 364 236 L 364 270 L 335 270 Z M 335 236 " /></clipPath><clipPath id="mdc10"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc11"><path clip-rule="nonzero" d="M 188 233 L 277 233 L 277 271 L 188 271 Z M 188 233 " /></clipPath><clipPath id="mdc12"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath><clipPath id="mdc13"><path clip-rule="nonzero" d="M 234 236 L 264 236 L 264 270 L 234 270 Z M 234 236 " /></clipPath><clipPath id="mdc14"><path clip-rule="evenodd" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></clipPath></defs><g clip-path="url(#mdc1)"><g clip-path="url(#mdc2)"><path fill-rule="evenodd" fill="rgb(78.431702%, 56.863403%, 23.136902%)" fill-opacity="1" d="M 283.027344 0 C 439.230469 0 566.050781 126.820312 566.050781 283.027344 C 566.050781 439.230469 439.230469 566.050781 283.027344 566.050781 C 126.820312 566.050781 0 439.230469 0 283.027344 C 0 126.820312 126.820312 0 283.027344 0 Z M 283.027344 0 " /></g></g><g clip-path="url(#mdc3)"><g clip-path="url(#mdc4)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 123.109375 230.316406 L 162.917969 324.890625 L 96.027344 305.535156 L 60.128906 526.359375 L 60.128906 620.074219 L 274.242188 671.917969 L 505.921875 631.644531 L 499.207031 474.261719 L 469.351562 323.359375 L 388.199219 348.75 L 408.796875 220.300781 L 311.273438 217.355469 Z M 123.109375 230.316406 " /></g></g><g clip-path="url(#mdc5)"><g clip-path="url(#mdc6)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 454.265625 267.34375 L 475.703125 254.710938 L 465.09375 230.851562 L 381.480469 188.144531 L 347.195312 88.890625 L 293.058594 61.824219 L 218.269531 74.253906 L 199.421875 63.628906 L 171.351562 68.039062 L 171.351562 93.105469 L 122.628906 121.773438 L 90.347656 172.503906 L 109.996094 246.492188 L 136.863281 293.410156 L 171.351562 293.410156 L 203.03125 280.195312 L 227.894531 310.652344 L 288.046875 330.503906 L 341.582031 321.078125 L 384.488281 271.152344 L 413.964844 254.710938 Z M 454.265625 267.34375 " /></g></g><g class="tc-eyes"><g clip-path="url(#mdc7)"><g clip-path="url(#mdc8)"><path fill-rule="evenodd" fill="rgb(100%, 96.078491%, 89.804077%)" fill-opacity="1" d="M 377.21875 252.96875 C 377.21875 252.96875 357.292969 238.757812 347.328125 235.914062 C 337.410156 233.085938 327.097656 233.074219 317.4375 235.914062 C 307.9375 238.710938 289.371094 252.96875 289.371094 252.96875 C 289.371094 252.96875 305.828125 266.441406 314.28125 268.539062 C 324.742188 271.132812 341.652344 271.132812 352.144531 268.539062 C 360.652344 266.433594 377.21875 252.96875 377.21875 252.96875 Z M 377.21875 252.96875 " /></g></g><g clip-path="url(#mdc9)"><g clip-path="url(#mdc10)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 351.058594 237.035156 C 358.945312 237.84375 364.59375 245.839844 363.667969 254.882812 C 362.742188 263.921875 355.589844 270.609375 347.707031 269.800781 C 339.824219 268.996094 334.175781 261 335.097656 251.957031 C 336.023438 242.914062 343.175781 236.230469 351.058594 237.035156 Z M 351.058594 237.035156 " /></g></g><g clip-path="url(#mdc11)"><g clip-path="url(#mdc12)"><path fill-rule="evenodd" fill="rgb(100%, 96.078491%, 89.804077%)" fill-opacity="1" d="M 276.675781 252.96875 C 276.675781 252.96875 256.75 238.757812 246.785156 235.914062 C 236.871094 233.085938 226.554688 233.074219 216.894531 235.914062 C 207.394531 238.710938 188.832031 252.96875 188.832031 252.96875 C 188.832031 252.96875 205.285156 266.441406 213.742188 268.539062 C 224.203125 271.132812 241.113281 271.132812 251.601562 268.539062 C 260.113281 266.433594 276.675781 252.96875 276.675781 252.96875 Z M 276.675781 252.96875 " /></g></g><g clip-path="url(#mdc13)"><g clip-path="url(#mdc14)"><path fill-rule="evenodd" fill="rgb(10.980225%, 8.627319%, 6.274414%)" fill-opacity="1" d="M 250.519531 237.035156 C 258.402344 237.84375 264.050781 245.839844 263.125 254.882812 C 262.199219 263.921875 255.050781 270.609375 247.167969 269.800781 C 239.28125 268.996094 233.632812 261 234.558594 251.957031 C 235.484375 242.914062 242.636719 236.230469 250.519531 237.035156 Z M 250.519531 237.035156 " /></g></g></g></svg></template>
+<template id="tpl-lettering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="57.9 83.5 450.3 399.1" role="img" aria-label="The Thinking Cap"><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 214.839844 146.265625 L 242.910156 146.265625 L 242.910156 103.980469 L 252.03125 103.980469 L 252.03125 84.492188 L 205.722656 84.492188 L 205.722656 103.980469 L 214.839844 103.980469 Z M 214.839844 146.265625 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 255.429688 146.265625 L 283.5 146.265625 L 283.5 123.113281 L 287.164062 123.113281 L 287.164062 146.265625 L 315.234375 146.265625 L 315.234375 84.492188 L 287.164062 84.492188 L 287.164062 103.625 L 283.5 103.625 L 283.5 84.492188 L 255.429688 84.492188 Z M 255.429688 146.265625 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 321.136719 146.265625 L 367.445312 146.265625 L 367.445312 126.777344 L 349.207031 126.777344 L 349.207031 123.113281 L 367.445312 123.113281 L 367.445312 107.644531 L 349.207031 107.644531 L 349.207031 103.980469 L 367.445312 103.980469 L 367.445312 84.492188 L 321.136719 84.492188 Z M 321.136719 146.265625 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 67.976562 327.074219 L 96.046875 327.074219 L 96.046875 184.78125 L 105.167969 184.78125 L 105.167969 165.292969 L 58.859375 165.292969 L 58.859375 184.78125 L 67.976562 184.78125 Z M 67.976562 327.074219 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 108.566406 327.074219 L 136.636719 327.074219 L 136.636719 273.148438 L 140.300781 273.148438 L 140.300781 327.074219 L 168.371094 327.074219 L 168.371094 165.292969 L 140.300781 165.292969 L 140.300781 219.21875 L 136.636719 219.21875 L 136.636719 165.292969 L 108.566406 165.292969 Z M 108.566406 327.074219 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 174.273438 327.074219 L 202.34375 327.074219 L 202.34375 165.292969 L 174.273438 165.292969 Z M 174.273438 327.074219 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 274.039062 327.074219 L 302.113281 327.074219 L 302.113281 301.953125 L 311.675781 327.074219 L 339.660156 327.074219 L 310.257812 250.042969 L 335.816406 165.203125 L 307.832031 165.203125 L 302.113281 184.066406 L 302.113281 165.203125 L 274.039062 165.203125 Z M 274.039062 327.074219 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 342.25 327.074219 L 370.324219 327.074219 L 370.324219 165.292969 L 342.25 165.292969 Z M 342.25 327.074219 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 476.441406 219.242188 L 507.191406 219.242188 L 507.191406 327.265625 L 496.105469 327.265625 L 494.246094 322.980469 C 488.785156 327.117188 481.980469 329.570312 474.605469 329.570312 C 456.621094 329.570312 442.019531 314.96875 442.019531 296.984375 L 442.019531 196.136719 C 442.019531 178.167969 456.59375 163.59375 474.5625 163.59375 L 474.605469 163.59375 C 486.539062 163.59375 496.980469 170.023438 502.65625 179.597656 L 472.851562 197.21875 L 472.851562 273.105469 L 476.441406 273.105469 Z M 476.441406 219.242188 " /><path fill-rule="evenodd" fill="currentColor" fill-opacity="1" d="M 208.242188 159.640625 L 208.242188 327.074219 L 236.558594 327.074219 L 236.558594 312.941406 L 239.738281 312.941406 L 268.050781 333.242188 L 268.050781 165.472656 L 239.738281 165.472656 L 239.738281 179.941406 L 236.558594 179.941406 Z M 208.242188 159.640625 " /><path fill-rule="evenodd" fill="currentColor" fill-opacity="1" d="M 376.222656 159.335938 L 376.222656 326.773438 L 404.539062 326.773438 L 404.539062 312.640625 L 407.71875 312.640625 L 436.03125 332.941406 L 436.03125 165.171875 L 407.71875 165.171875 L 407.71875 179.636719 L 404.539062 179.636719 Z M 376.222656 159.335938 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 215.992188 481.558594 L 272.410156 481.558594 L 289.800781 449.3125 L 306.832031 481.558594 L 363.609375 481.558594 L 289.800781 343.773438 Z M 289.800781 390.875 C 292.066406 390.875 293.902344 392.710938 293.902344 394.976562 C 293.902344 397.242188 292.066406 399.078125 289.800781 399.078125 C 287.535156 399.078125 285.699219 397.242188 285.699219 394.976562 C 285.699219 392.710938 287.535156 390.875 289.800781 390.875 Z M 289.800781 390.875 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 374.871094 481.558594 L 425.539062 481.558594 L 425.539062 434.734375 C 446.519531 434.734375 463.625 415.53125 463.625 391.96875 C 463.625 368.25 446.519531 349.046875 425.539062 349.046875 L 374.871094 349.046875 Z M 410.210938 391.96875 C 410.210938 389.710938 412.148438 387.773438 414.40625 387.773438 C 416.664062 387.773438 418.441406 389.710938 418.441406 391.96875 C 418.441406 394.230469 416.664062 396.003906 414.40625 396.003906 C 412.148438 396.003906 410.210938 394.066406 410.210938 391.96875 Z M 410.210938 391.96875 " /><path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 136.640625 371.679688 L 138.910156 388.191406 L 145.378906 403.527344 L 156.316406 404.964844 L 162.152344 403.285156 L 166.464844 409.996094 L 181.039062 416.933594 L 165.859375 422.738281 L 220.800781 443.90625 C 212.398438 465.882812 190.90625 481.558594 165.859375 481.558594 C 133.378906 481.558594 107.039062 455.21875 107.039062 422.738281 C 107.039062 400.890625 118.957031 381.824219 136.640625 371.679688 Z M 140.324219 369.738281 C 140.507812 369.652344 140.683594 369.566406 140.863281 369.480469 L 149.730469 358.855469 L 162.132812 353.566406 L 162.898438 347.636719 L 169.675781 347.453125 L 173.808594 350.542969 L 191.875 349.894531 L 203.851562 357.953125 L 208.921875 382.476562 L 227.390625 395.136719 L 229.171875 401.105469 L 223.710938 403.4375 L 214.566406 399.214844 L 207.09375 402.199219 L 195.417969 412.695312 L 191.679688 412.867188 L 186.054688 415.015625 L 168.863281 406.640625 L 163.921875 398.734375 L 155.921875 401.128906 L 147.777344 399.691406 L 142.984375 387.949219 L 140.347656 369.976562 Z M 140.324219 369.738281 " /></svg></template>
+<noscript><p style="padding:24px;font-family:sans-serif">The Thinking Cap needs JavaScript switched on.</p></noscript>
+<script>
+/* The Thinking Cap: encrypted storage on the phone (same design as Limber).
+   One random data key (AES-GCM 256) encrypts everything. That key is stored only in wrapped form:
+   - wrapped by a key derived from the recovery password (PBKDF2-SHA-256, 600,000 iterations);
+   - wrapped by a key derived from the Face ID passkey's PRF output (WebAuthn PRF), when available;
+   - or, where PRF is missing, wrapped by a non-extractable device key and released only after Face ID.
+   Nothing is sent anywhere. */
+(function (global) {
+  'use strict';
+  const DB_NAME = 'thinking-cap', STORE = 'kv', ITER = 600000;
+  const te = new TextEncoder(), td = new TextDecoder();
+  const subtle = global.crypto && global.crypto.subtle;
+  let dbp = null, dek = null, memory = null;
+
+  /* ---------- IndexedDB, with an in-memory fallback ---------- */
+  function openDb() {
+    if (dbp) return dbp;
+    dbp = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { memory = memory || new Map(); resolve(null); };
+      } catch (e) { memory = memory || new Map(); resolve(null); }
+    });
+    return dbp;
+  }
+  async function idb(mode, fn) {
+    const db = await openDb();
+    if (!db) return fn(null);
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, mode); const st = tx.objectStore(STORE);
+      const r = fn(st);
+      tx.oncomplete = () => resolve(r && 'result' in r ? r.result : undefined);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  const get = async (k) => { const db = await openDb(); if (!db) return memory.get(k); return idb('readonly', (st) => st.get(k)); };
+  const put = async (k, v) => { const db = await openDb(); if (!db) { memory.set(k, v); return; } return idb('readwrite', (st) => st.put(v, k)); };
+  const del = async (k) => { const db = await openDb(); if (!db) { memory.delete(k); return; } return idb('readwrite', (st) => st.delete(k)); };
+
+  /* ---------- encoding ---------- */
+  function b64(buf) { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+  function unb64(s) { const bin = atob(s); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  const rand = (n) => global.crypto.getRandomValues(new Uint8Array(n));
+
+  /* ---------- keys ---------- */
+  async function pwKey(password, salt, iter) {
+    const base = await subtle.importKey('raw', te.encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+    return subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey', 'encrypt', 'decrypt']);
+  }
+  async function prfKey(prfOut) {
+    const base = await subtle.importKey('raw', prfOut, 'HKDF', false, ['deriveKey']);
+    return subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: te.encode('thinking-cap-prf-v1'), info: te.encode('wrap') }, base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+  }
+  async function wrap(key, kek) { const iv = rand(12); const ct = await subtle.wrapKey('raw', key, kek, { name: 'AES-GCM', iv }); return { iv: b64(iv), ct: b64(ct) }; }
+  async function unwrap(w, kek) { return subtle.unwrapKey('raw', unb64(w.ct), kek, { name: 'AES-GCM', iv: unb64(w.iv) }, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']); }
+  async function encJson(obj, key) { const iv = rand(12); const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify(obj))); return { iv: b64(iv), ct: b64(ct) }; }
+  async function decJson(rec, key) { const pt = await subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, key, unb64(rec.ct)); return JSON.parse(td.decode(pt)); }
+
+  /* ---------- public API ---------- */
+  const Vault = {
+    supported() { return !!subtle; },
+    async meta() { return get('meta'); },
+    async isSetUp() { return !!(await get('meta')); },
+    isUnlocked() { return !!dek; },
+    async persist() { try { if (navigator.storage && navigator.storage.persist) return await navigator.storage.persist(); } catch (e) { /* ignore */ } return false; },
+
+    async create(password, initialState) {
+      dek = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+      const salt = rand(16);
+      const kek = await pwKey(password, salt, ITER);
+      const meta = { v: 1, created: new Date().toISOString(), salt: b64(salt), iter: ITER, pw: await wrap(dek, kek) };
+      await put('meta', meta);
+      await this.save(initialState);
+      return meta;
+    },
+    async unlockWithPassword(password) {
+      const meta = await get('meta');
+      const kek = await pwKey(password, unb64(meta.salt), meta.iter);
+      try { dek = await unwrap(meta.pw, kek); } catch (e) { throw new Error('That password does not match.'); }
+      return this.load();
+    },
+    async load() { const rec = await get('data'); return rec ? decJson(rec, dek) : null; },
+    async save(state) { if (!dek) throw new Error('Locked'); await put('data', await encJson(state, dek)); },
+    lock() { dek = null; },
+
+    async changePassword(newPassword) {
+      if (!dek) throw new Error('Locked');
+      const meta = await get('meta'); const salt = rand(16);
+      meta.salt = b64(salt); meta.iter = ITER; meta.pw = await wrap(dek, await pwKey(newPassword, salt, ITER));
+      await put('meta', meta);
+    },
+    async checkPassword(password) {
+      const meta = await get('meta');
+      try { await unwrap(meta.pw, await pwKey(password, unb64(meta.salt), meta.iter)); return true; } catch (e) { return false; }
+    },
+
+    /* Face ID via a passkey on this phone. */
+    async faceIdAvailable() {
+      try { return !!(global.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; }
+    },
+    async enrolFaceId(displayName) {
+      if (!dek) throw new Error('Locked');
+      const prfSalt = rand(32);
+      const cred = await navigator.credentials.create({ publicKey: {
+        rp: { name: 'The Thinking Cap', id: location.hostname },
+        user: { id: rand(16), name: 'thinking-cap-' + location.hostname, displayName: displayName || 'The Thinking Cap' },
+        challenge: rand(32),
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'required' },
+        timeout: 60000,
+        extensions: { prf: { eval: { first: prfSalt } } },
+      } });
+      const credId = b64(cred.rawId);
+      let ext = cred.getClientExtensionResults ? cred.getClientExtensionResults() : {};
+      let out = ext.prf && ext.prf.results && ext.prf.results.first;
+      const meta = await get('meta');
+      if (!out && ext.prf && ext.prf.enabled !== false) {
+        // Some platforms only return PRF output on sign-in, so ask once more.
+        try { out = await this._prf(credId, prfSalt); } catch (e) { out = null; }
+      }
+      if (out) {
+        meta.face = { mode: 'prf', credId, prfSalt: b64(prfSalt), w: await wrap(dek, await prfKey(out)) };
+      } else {
+        const deviceKey = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+        await put('deviceKey', deviceKey);
+        meta.face = { mode: 'gate', credId, w: await wrap(dek, deviceKey) };
+      }
+      await put('meta', meta);
+      return meta.face.mode;
+    },
+    async _prf(credId, prfSalt) {
+      const a = await navigator.credentials.get({ publicKey: {
+        challenge: rand(32), rpId: location.hostname, timeout: 60000, userVerification: 'required',
+        allowCredentials: [{ type: 'public-key', id: unb64(credId), transports: ['internal', 'hybrid'] }],
+        extensions: { prf: { eval: { first: prfSalt } } },
+      } });
+      const ext = a.getClientExtensionResults ? a.getClientExtensionResults() : {};
+      return ext.prf && ext.prf.results && ext.prf.results.first;
+    },
+    async unlockWithFaceId() {
+      const meta = await get('meta');
+      if (!meta || !meta.face) throw new Error('Face ID is not set up.');
+      if (meta.face.mode === 'prf') {
+        const out = await this._prf(meta.face.credId, unb64(meta.face.prfSalt));
+        if (!out) throw new Error('Face ID could not unlock the data on this device.');
+        dek = await unwrap(meta.face.w, await prfKey(out));
+      } else {
+        await navigator.credentials.get({ publicKey: {
+          challenge: rand(32), rpId: location.hostname, timeout: 60000, userVerification: 'required',
+          allowCredentials: [{ type: 'public-key', id: unb64(meta.face.credId), transports: ['internal', 'hybrid'] }],
+        } });
+        const deviceKey = await get('deviceKey');
+        if (!deviceKey) throw new Error('This device key is missing; use your recovery password.');
+        dek = await unwrap(meta.face.w, deviceKey);
+      }
+      return this.load();
+    },
+    async removeFaceId() { const meta = await get('meta'); delete meta.face; await put('meta', meta); await del('deviceKey'); },
+
+    /* Backups are encrypted with the recovery password, so they open on any device. */
+    async exportBackup(state, password) {
+      const salt = rand(16); const key = await pwKey(password, salt, ITER);
+      const body = await encJson(state, key);
+      return JSON.stringify({ format: 'thinking-cap-backup', v: 1, created: new Date().toISOString(), salt: b64(salt), iter: ITER, iv: body.iv, ct: body.ct });
+    },
+    async readBackup(text, password) {
+      let f; try { f = JSON.parse(text); } catch (e) { throw new Error('That file isn\'t a Thinking Cap backup.'); }
+      if (f.format !== 'thinking-cap-backup') throw new Error('That file isn\'t a Thinking Cap backup.');
+      const key = await pwKey(password, unb64(f.salt), f.iter);
+      try { return await decJson({ iv: f.iv, ct: f.ct }, key); } catch (e) { throw new Error('That password does not open this backup.'); }
+    },
+    async restoreInto(state, password) {
+      // Start a fresh vault with the backup's contents and the password used to open it.
+      await this.erase();
+      await this.create(password, state);
+    },
+    async erase() {
+      dek = null; await del('data'); await del('meta'); await del('deviceKey');
+    },
+  };
+  global.TCVault = Vault;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* The Thinking Cap: the engine. Pure logic, no DOM: days, the feed algorithm, marking and spaced repetition. */
+(function (global) {
+  'use strict';
+
+  /* ---------- days (the phone's own time zone; a day ends at midnight) ---------- */
+  const pad = (n) => String(n).padStart(2, '0');
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseDay(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); }
+  function addDays(k, n) { const d = parseDay(k); d.setDate(d.getDate() + n); return dayKey(d); }
+  function daysBetween(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 86400000); }
+  function niceDate(k) { return parseDay(k).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); }
+
+  /* ---------- numbers in words (one to ten as words, 11 and up as numerals) ---------- */
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  const word = (n) => (n >= 0 && n <= 20 ? W[n] : String(n));
+  const num = (n) => (n >= 0 && n <= 10 ? W[n] : String(n));
+
+  /* ---------- a small seeded random, so a day's feed is stable ---------- */
+  function rng(seedStr) {
+    let h = 2166136261; for (const c of seedStr) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return function () { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  /* ---------- marking typed answers ---------- */
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’'`"“”.,!?;:()\-–—]/g, ' ').replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* Exact (after tidying) counts as right; one slip in a short word or two in a long one counts as right but is pointed out. */
+  function checkWord(input, answers) {
+    const x = norm(input); if (!x) return { ok: false, close: false };
+    for (const a of answers) if (norm(a) === x) return { ok: true, close: false };
+    for (const a of answers) { const n = norm(a); const tol = n.length <= 5 ? 1 : 2; if (n.length > 3 && lev(x, n) <= tol) return { ok: true, close: true }; }
+    return { ok: false, close: false };
+  }
+  /* Which key words did the person mention? Matches on the start of each word, so 'consolidat' finds 'consolidates'. */
+  function keywordHits(text, keywords) {
+    const t = ' ' + norm(text) + ' ';
+    return (keywords || []).filter((k) => { const n = norm(k); return n && (t.includes(' ' + n) || t.includes(n + ' ')); });
+  }
+
+  /* ---------- spaced repetition ---------- */
+  /* grade: 0 missed it, 1 nearly, 2 got it. Missed comes back tomorrow; nearly in a few days; got it waits longer each time. */
+  function schedule(card, grade, today) {
+    const c = Object.assign({ int: 0, reps: 0, lapses: 0 }, card || {});
+    if (grade === 0) { c.int = 1; c.lapses++; }
+    else if (grade === 1) { c.int = Math.max(2, Math.round((c.int || 1) * 1.3)); }
+    else { c.int = c.int ? Math.min(120, Math.round(c.int * 2.5)) : 4; }
+    c.reps++; c.last = today; c.due = addDays(today, c.int); c.g = grade;
+    return c;
+  }
+
+  /* ---------- interests ---------- */
+  const PREF_WEIGHT = { '-1': -3, '0': 0.5, '1': 1.5, '2': 3 };
+  function topicWeight(state, t) { const v = state.prefs.topics[t]; return PREF_WEIGHT[v == null ? '0' : String(v)] - ((state.prefs.penalty || {})[t] || 0); }
+  function isFollowed(state, src) { return !!state.prefs.follows[src]; }
+  function laneOf(state, p) { if (p.lane === 'explore') return 'explore'; return isFollowed(state, p.source) ? 'feed' : 'explore'; }
+
+  /* ---------- the day's allocation: fifteen for the feed, ten for Explore ---------- */
+  const FEED_N = 15, EXPLORE_N = 10, KEEP_DAYS = 7;
+  function recentlyAssigned(state, today) {
+    const ids = new Set();
+    for (const [k, d] of Object.entries(state.days)) if (daysBetween(k, today) < KEEP_DAYS && daysBetween(k, today) >= 0) { (d.feed || []).forEach((i) => ids.add(i)); (d.explore || []).forEach((i) => ids.add(i)); }
+    return ids;
+  }
+  function finished(state, id) { const p = state.pieces[id]; return !!(p && (p.status === 'done' || p.status === 'skipped')); }
+  function scorePiece(state, p, r) {
+    const ws = p.topics.map((t) => topicWeight(state, t));
+    const best = ws.length ? Math.max(...ws) : 0.5, avg = ws.length ? ws.reduce((a, b) => a + b, 0) / ws.length : 0.5;
+    const disliked = ws.length && ws.every((w) => w < 0);
+    return (disliked ? -10 : 0) + best * 2 + avg + r() * 1.5;
+  }
+  function allocate(lib, state, today) {
+    const r = rng('tc-' + today), taken = recentlyAssigned(state, today);
+    const pool = lib.pieces.filter((p) => !finished(state, p.id) && !taken.has(p.id));
+    const feed = pool.filter((p) => laneOf(state, p) === 'feed').map((p) => ({ p, s: scorePiece(state, p, r) }))
+      .sort((a, b) => b.s - a.s).slice(0, FEED_N).map((x) => x.p.id);
+    const used = new Set(feed);
+    /* Explore: mostly things that fit your interests, plus a couple of stretches into neighbouring topics. */
+    const loved = lib.topics.filter((t) => (state.prefs.topics[t.id] | 0) >= 1).map((t) => t.id);
+    const neighbours = new Set(); lib.topics.filter((t) => loved.includes(t.id)).forEach((t) => t.neighbours.forEach((n) => { if (!loved.includes(n) && (state.prefs.topics[n] | 0) >= 0) neighbours.add(n); }));
+    const ex = pool.filter((p) => !used.has(p.id) && laneOf(state, p) === 'explore');
+    const stretch = shuffle(ex.filter((p) => p.topics.some((t) => neighbours.has(t)) && !p.topics.some((t) => loved.includes(t))), r).slice(0, 2).map((p) => p.id);
+    const rest = ex.filter((p) => !stretch.includes(p.id)).map((p) => ({ p, s: scorePiece(state, p, r) })).sort((a, b) => b.s - a.s).map((x) => x.p.id);
+    const explore = shuffle(stretch.concat(rest.slice(0, EXPLORE_N - stretch.length)), r);
+    return { feed, explore, stretch };
+  }
+  /* What's on the feed today: today's batch first, then anything unwatched from the last week. */
+  function feedView(lib, state, today, lane) {
+    const byId = new Map(lib.pieces.map((p) => [p.id, p]));
+    const d = state.days[today] || {}; const todayIds = (d[lane] || []).filter((i) => byId.has(i));
+    const earlier = [];
+    Object.keys(state.days).sort().reverse().forEach((k) => {
+      const dd = daysBetween(k, today); if (dd < 1 || dd >= KEEP_DAYS) return;
+      (state.days[k][lane] || []).forEach((i) => { if (byId.has(i) && !finished(state, i) && !todayIds.includes(i) && !earlier.includes(i)) earlier.push(i); });
+    });
+    return { today: todayIds.map((i) => byId.get(i)), earlier: earlier.map((i) => byId.get(i)) };
+  }
+
+  /* ---------- Daily Learn: something new every day ---------- */
+  function pickLesson(lib, state, today) {
+    const d = state.days[today]; if (d && d.learn && lib.learn.some((l) => l.id === d.learn)) return d.learn;
+    const done = new Set(Object.entries(state.learn).filter(([, v]) => v.quizDone).map(([k]) => k));
+    const assigned = new Set(Object.values(state.days).map((x) => x.learn).filter(Boolean));
+    const fresh = lib.learn.find((l) => !done.has(l.id) && !assigned.has(l.id)) || lib.learn.find((l) => !done.has(l.id));
+    if (fresh) return fresh.id;
+    /* Everything done: revisit the one done longest ago until the next update arrives. */
+    return lib.learn.slice().sort((a, b) => (state.learn[a.id].quizDone || 0) - (state.learn[b.id].quizDone || 0))[0].id;
+  }
+
+  /* ---------- streaks: a day counts when you finish the Daily Learn quiz ---------- */
+  function bumpStreak(state, today) {
+    const s = state.streak; if (s.last === today) return false;
+    s.count = s.last === addDays(today, -1) ? s.count + 1 : 1; s.last = today; s.best = Math.max(s.best || 0, s.count); return true;
+  }
+  function currentStreak(state, today) { const s = state.streak; return (s.last === today || s.last === addDays(today, -1)) ? s.count : 0; }
+
+  /* ---------- Practice: what's due today, plus a little that's new ---------- */
+  function practiceQueue(lib, state, today) {
+    const P = lib.practice, cards = state.cards, out = [];
+    const due = Object.entries(cards).filter(([, c]) => c.due && c.due <= today).sort((a, b) => (a[1].due < b[1].due ? -1 : 1)).map(([id]) => id);
+    due.slice(0, 24).forEach((id) => out.push({ id, fresh: false }));
+    const seen = (id) => !!cards[id];
+    if (!state.practiceNew || state.practiceNew.day !== today) {
+      const fresh = [];
+      P.languages.forEach((L) => { const next = P.phrases.filter((p) => p.lang === L.code && (state.prefs.langs || {})[L.code] !== false).sort((a, b) => a.order - b.order).find((p) => !seen(p.id)); if (next) fresh.push(next.id); });
+      const w = P.words.find((x) => !seen(x.id)); if (w) fresh.push(w.id);
+      const a = P.arguing.find((x) => !seen(x.id)); if (a) fresh.push(a.id);
+      const active = P.passages.some((x) => cards[x.id] && (cards[x.id].stage || 0) < 5);
+      if (!active) { const pz = P.passages.find((x) => !seen(x.id)); if (pz) fresh.push(pz.id); }
+      state.practiceNew = { day: today, ids: fresh };
+    }
+    state.practiceNew.ids.forEach((id) => { if (!out.some((o) => o.id === id) && (!cards[id] || cards[id].due > today || !cards[id].introduced)) out.push({ id, fresh: !cards[id] }); });
+    return out.filter((o, i) => !(state.practiceDone && state.practiceDone[today] && state.practiceDone[today].includes(o.id)));
+  }
+
+  /* ---------- memorising: blanks that grow stage by stage ---------- */
+  function clozeTokens(text, stage) {
+    const toks = text.split(/(\s+)/);
+    let w = 0;
+    return toks.map((t) => {
+      if (/^\s+$/.test(t) || !t) return { t, hide: false };
+      const i = w++; const core = t.replace(/[^\p{L}\p{N}’']/gu, '');
+      if (!core) return { t, hide: false };
+      if (stage === 1) return { t, hide: i % 4 === 3 };
+      if (stage === 2) return { t, hide: i % 2 === 1 };
+      if (stage === 3) return { t, first: true };
+      return { t, hide: stage >= 4 };
+    });
+  }
+
+  global.TCEngine = { dayKey, addDays, daysBetween, niceDate, word, num, rng, shuffle, norm, lev, checkWord, keywordHits, schedule,
+    topicWeight, isFollowed, laneOf, allocate, feedView, finished, pickLesson, bumpStreak, currentStreak, practiceQueue, clozeTokens, FEED_N, EXPLORE_N, KEEP_DAYS };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* The Thinking Cap: the app. Vanilla JS. The only network calls are the library file, creators' thumbnails and the YouTube player you choose to open. */
+(function () {
+  'use strict';
+  const E = window.TCEngine, V = window.TCVault;
+  const app = document.getElementById('app');
+  /* Let optional pieces of a layout be null: skip them rather than printing 'null'. */
+  ['append', 'replaceChildren'].forEach((m) => { const orig = Element.prototype[m]; Element.prototype[m] = function (...k) { return orig.apply(this, k.flat(Infinity).filter((x) => x != null && x !== false)); }; });
+  const MARK_L = document.getElementById('tpl-mark-light').innerHTML, MARK_D = document.getElementById('tpl-mark-dark').innerHTML, LETTER = document.getElementById('tpl-lettering').innerHTML;
+  let LIB = null, S = null, BY = null, tab = 'feed', lockedAt = 0;
+  const scrollMem = {};
+
+  /* ---------- tiny DOM helpers ---------- */
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v; else if (k === 'html') el.innerHTML = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return el;
+  }
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const ICONS = {
+    feed: '<rect x="4" y="3.5" width="16" height="7" rx="2"/><rect x="4" y="13.5" width="16" height="7" rx="2"/>',
+    explore: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    learn: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+    practice: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/>',
+    you: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', speak: '<path d="M4 10v4h4l5 4V6L8 10zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    chev: '<path d="M9 5l7 7-7 7"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  };
+  const icon = (n, label) => h('span', { html: `<svg class="icon" viewBox="0 0 24 24" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${ICONS[n]}</svg>`, style: 'display:inline-flex' });
+  const isDark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const markEl = (cls) => h('div', { class: cls || 'mark', html: isDark() ? MARK_D : MARK_L });
+  const lettering = (cls) => h('div', { class: 'lettering ' + (cls || ''), html: LETTER });
+  const today = () => E.dayKey();
+  const titleCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- saving ---------- */
+  let saveTimer = null;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => V.save(S).catch(() => toast('Couldn’t save just now. Your answers are still here.')), 250); }
+  async function saveNow() { clearTimeout(saveTimer); await V.save(S); }
+  function toast(msg) { const t = h('div', { class: 'toast', role: 'status' }, msg); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+  function applyTheme() { const t = S && S.prefs.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+
+  /* ---------- overlays and sheets ---------- */
+  const stack = [];
+  function openOverlay(build) {
+    const ov = h('div', { class: 'overlay', role: 'dialog', 'aria-modal': 'true' }); const inner = h('div', { class: 'inner' }); ov.append(inner);
+    stack.push(ov); document.body.append(ov); document.body.style.overflow = 'hidden'; build(inner, ov); ov.scrollTop = 0; return ov;
+  }
+  function closeOverlay() { const ov = stack.pop(); if (ov) ov.remove(); if (!stack.length) document.body.style.overflow = ''; renderMain(); }
+  function closeAllOverlays() { while (stack.length) stack.pop().remove(); document.body.style.overflow = ''; }
+  function openSheet(build) {
+    const scrim = h('div', { class: 'scrim', onclick: (e) => { if (e.target === scrim) scrim.remove(); } });
+    const sheet = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'grab' }));
+    scrim.append(sheet); document.body.append(scrim); build(sheet, () => scrim.remove()); return scrim;
+  }
+  const topbar = (label, onClose, iconName) => h('div', { class: 'head' },
+    h('button', { class: 'iconbtn', onclick: onClose, 'aria-label': iconName === 'back' ? 'Back' : 'Close' }, icon(iconName || 'close')), h('p', { class: 't-cap' }, label), h('span', { style: 'width:44px' }));
+
+  /* ---------- boot ---------- */
+  async function boot() {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    try { LIB = await fetch('library/library.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    catch (e) { return fatal('The library didn’t load.', 'Open the app once while you’re online so it can fetch its first library.'); }
+    BY = new Map(LIB.pieces.map((p) => [p.id, p]));
+    if (!V.supported()) return fatal('This browser can’t encrypt your data.', 'Open The Thinking Cap in Safari on your iPhone, then add it to your home screen.');
+    if (await V.isSetUp()) renderLock(); else renderWelcome();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) lockedAt = Date.now();
+      else if (S && lockedAt && Date.now() - lockedAt > 10 * 60 * 1000) { saveNow().finally(() => { V.lock(); S = null; closeAllOverlays(); renderLock(); }); }
+      else if (S) renderMain();
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S) renderMain(); });
+  }
+  function fatal(title, body) { app.replaceChildren(h('main', { class: 'screen no-tabs' }, h('div', { class: 'lockup' }, markEl('mark-big'), lettering()), h('h1', { class: 't-title gap-32 center' }, title), h('p', { class: 't-body gap-8 center' }, body))); }
+
+  function newState() {
+    return { v: 1, created: new Date().toISOString(), libVersion: LIB.version,
+      prefs: { topics: {}, follows: Object.fromEntries(LIB.defaultFollows.map((s) => [s, true])), theme: 'auto', langs: {} },
+      days: {}, pieces: {}, active: null, learn: {}, cards: {}, journal: [], points: 0, pointsByDay: {}, streak: { count: 0, best: 0, last: null },
+      practiceDone: {}, onboarded: false };
+  }
+  function addPoints(n) { if (!n) return; S.points += n; const t = today(); S.pointsByDay[t] = (S.pointsByDay[t] || 0) + n; }
+
+  /* ---------- lock screen ---------- */
+  async function renderLock() {
+    const meta = await V.meta();
+    const err = h('p', { class: 't-cap gap-8', role: 'alert' });
+    const pw = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', placeholder: 'Your password', 'aria-label': 'Password' });
+    async function done(state) { S = state; applyTheme(); if (!S.onboarded) return renderDeck(); renderMain(); }
+    const go = async () => { err.textContent = ''; try { await done(await V.unlockWithPassword(pw.value)); } catch (e) { err.textContent = e.message || 'That password doesn’t match.'; } };
+    pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    const face = meta && meta.face ? h('button', { class: 'btn', onclick: async () => { err.textContent = ''; try { await done(await V.unlockWithFaceId()); } catch (e) { err.textContent = e.message && !/NotAllowed|cancel/i.test(e.name + e.message) ? e.message : 'Face ID didn’t go through. Try again, or use your password.'; } } }, 'Unlock with Face ID') : null;
+    app.replaceChildren(h('main', { class: 'screen no-tabs' },
+      h('div', { class: 'lockup' }, markEl('mark-big'), lettering()),
+      h('div', { class: 'gap-32' }, face, h('label', { class: 'field' }, h('span', null, face ? 'Or use your password' : 'Password'), pw), err, h('button', { class: face ? 'btn quiet gap-12' : 'btn gap-12', onclick: go }, 'Unlock'))));
+    if (!face) setTimeout(() => pw.focus(), 300);
+  }
+
+  /* ---------- onboarding ---------- */
+  function renderWelcome() {
+    app.replaceChildren(h('main', { class: 'screen no-tabs' },
+      h('div', { class: 'lockup' }, markEl('mark-big'), lettering()),
+      h('h1', { class: 't-main center gap-32' }, 'Put your thinking cap on'),
+      h('p', { class: 't-body center gap-12' }, 'Short pieces from good creators, then a few friendly questions about each one. Fifteen a day, then you’re done.'),
+      h('button', { class: 'btn gap-32', onclick: renderPassword }, 'Begin')));
+  }
+  function renderPassword() {
+    const a = h('input', { class: 'input', type: 'password', autocomplete: 'new-password', minlength: 8 }), b = h('input', { class: 'input', type: 'password', autocomplete: 'new-password' });
+    const err = h('p', { class: 't-cap gap-8', role: 'alert' });
+    const go = async () => {
+      if (a.value.length < 8) return (err.textContent = 'Use at least eight characters.');
+      if (a.value !== b.value) return (err.textContent = 'Those two don’t match.');
+      S = newState(); await V.create(a.value, S); await V.persist(); renderFaceId();
+    };
+    app.replaceChildren(h('main', { class: 'screen no-tabs' },
+      h('div', { class: 'head' }, markEl(), h('span')),
+      h('h1', { class: 't-main pagehead' }, 'Private by default'),
+      h('p', { class: 't-sub' }, 'Nothing watches you back'),
+      h('p', { class: 't-body gap-32' }, 'Everything you do here (your answers, interests and journal) stays on this phone, encrypted. No accounts, no adverts, no tracking.'),
+      h('p', { class: 't-body' }, 'Choose a password you’ll remember. It unlocks the app if Face ID isn’t available, and it protects your backups. Nobody can reset it, including me.'),
+      h('label', { class: 'field' }, h('span', null, 'Password (at least eight characters)'), a), h('label', { class: 'field' }, h('span', null, 'Type it again'), b), err,
+      h('button', { class: 'btn gap-24', onclick: go }, 'Set password')));
+  }
+  async function renderFaceId() {
+    if (!(await V.faceIdAvailable())) return renderDeck();
+    const err = h('p', { class: 't-cap gap-8', role: 'alert' });
+    app.replaceChildren(h('main', { class: 'screen no-tabs' },
+      h('div', { class: 'head' }, markEl(), h('span')),
+      h('h1', { class: 't-main pagehead' }, 'Face ID'), h('p', { class: 't-sub' }, 'Quicker than a password'),
+      h('p', { class: 't-body gap-32' }, 'Use Face ID to open The Thinking Cap. Your password still works as a back-up.'), err,
+      h('button', { class: 'btn gap-24', onclick: async () => { try { await V.enrolFaceId('The Thinking Cap'); renderDeck(); } catch (e) { err.textContent = 'That didn’t work. You can try again later in You › Security.'; } } }, 'Use Face ID'),
+      h('button', { class: 'btn ghost gap-12', onclick: renderDeck }, 'Not now')));
+  }
+
+  /* ---------- the swipe deck ---------- */
+  function renderDeck(fromSettings) {
+    const cards = LIB.topics.slice(); let i = 0; const picks = Object.assign({}, S.prefs.topics);
+    const deck = h('div', { class: 'deck', 'aria-live': 'polite' }), count = h('p', { class: 't-cap' });
+    function finish() { S.prefs.topics = picks; S.onboarded = true; save(); if (fromSettings) { closeOverlay(); toast('Interests updated. Tomorrow’s feed will reflect them.'); } else renderReady(); }
+    function choose(v) { if (i >= cards.length) return; picks[cards[i].id] = v; const top = deck.lastElementChild; i++;
+      if (top) { const dx = v === -1 ? -480 : v === 2 ? 0 : 480, dy = v === 2 ? -640 : 40; top.style.transition = 'transform 260ms ease-out, opacity 260ms'; top.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 30}deg)`; top.style.opacity = '0'; setTimeout(draw, 240); } else draw(); }
+    function draw() {
+      deck.replaceChildren(); count.textContent = i < cards.length ? `${i + 1} of ${cards.length}` : '';
+      if (i >= cards.length) return finish();
+      [cards[i + 1], cards[i]].forEach((c, k) => { if (!c) return;
+        const el = h('div', { class: 'swipe' + (k === 0 ? ' behind' : '') }, h('span', { class: 'stamp nope' }, 'Not for me'), h('span', { class: 'stamp like' }, 'Interested'), h('span', { class: 'stamp love' }, 'Love it'),
+          h('h2', { class: 't-main' }, c.name), h('p', { class: 't-body gap-12' }, c.blurb));
+        deck.append(el); if (k === 1) drag(el); });
+    }
+    function drag(el) {
+      let x0 = 0, y0 = 0, dx = 0, dy = 0, on = false;
+      const st = (s) => el.querySelector('.stamp.' + s);
+      el.addEventListener('pointerdown', (e) => { on = true; x0 = e.clientX; y0 = e.clientY; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+      el.addEventListener('pointermove', (e) => { if (!on) return; dx = e.clientX - x0; dy = e.clientY - y0; el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 24}deg)`;
+        st('like').style.opacity = Math.max(0, Math.min(1, dx / 90)); st('nope').style.opacity = Math.max(0, Math.min(1, -dx / 90)); st('love').style.opacity = Math.max(0, Math.min(1, -dy / 100 - Math.abs(dx) / 200)); });
+      const end = () => { if (!on) return; on = false; if (dy < -100 && Math.abs(dx) < 110) choose(2); else if (dx > 90) choose(1); else if (dx < -90) choose(-1);
+        else { el.style.transition = 'transform 250ms ease-out'; el.style.transform = ''; el.querySelectorAll('.stamp').forEach((s) => (s.style.opacity = 0)); } dx = dy = 0; };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    }
+    const body = [h('div', { class: 'head' }, fromSettings ? h('button', { class: 'iconbtn', onclick: closeOverlay, 'aria-label': 'Close' }, icon('close')) : markEl(), count),
+      h('h1', { class: 't-main pagehead' }, 'What are you into?'), h('p', { class: 't-sub' }, 'Twenty cards, two minutes'),
+      h('p', { class: 't-body gap-24' }, 'Swipe right if you’re interested, left if not, up if you love it. You can change your mind any time in You.'),
+      deck,
+      h('div', { class: 'deck-actions' }, h('button', { class: 'btn quiet', onclick: () => choose(-1) }, 'Not for me'), h('button', { class: 'btn quiet', onclick: () => choose(2) }, 'Love it'), h('button', { class: 'btn quiet', onclick: () => choose(1) }, 'Interested'))];
+    if (fromSettings) openOverlay((inner) => inner.append(...body)); else app.replaceChildren(h('main', { class: 'screen no-tabs' }, body));
+    draw();
+  }
+  function renderReady() {
+    app.replaceChildren(h('main', { class: 'screen no-tabs' },
+      h('div', { class: 'lockup' }, markEl('mark-big blink')),
+      h('h1', { class: 't-main center gap-32' }, 'Your first feed is ready'),
+      h('p', { class: 't-body center gap-12' }, 'Watch or read a piece, then answer a few questions before the next one. Today there’s also one new idea in Learn, and a few minutes of Practice.'),
+      h('button', { class: 'btn gap-32', onclick: () => { tab = 'feed'; renderMain(); } }, 'Start')));
+  }
+
+  /* ---------- the day ---------- */
+  function ensureToday() {
+    const t = today();
+    if (LIB.version !== S.libVersion) { S.libVersion = LIB.version; setTimeout(() => toast('A new library has arrived.'), 600); }
+    if (!S.days[t]) { const a = E.allocate(LIB, S, t); S.days[t] = { feed: a.feed, explore: a.explore, stretch: a.stretch }; }
+    if (!S.days[t].learn) S.days[t].learn = E.pickLesson(LIB, S, t);
+    if (!S.days[t].stretch) S.days[t].stretch = [];
+    save(); return S.days[t];
+  }
+
+  /* ---------- main shell ---------- */
+  function renderMain() {
+    if (!S) return;
+    if (stack.length) return;
+    applyTheme(); ensureToday();
+    const prevTab = app.dataset.tab; if (prevTab) scrollMem[prevTab] = window.scrollY;
+    const views = { feed: viewFeed, explore: viewExplore, learn: viewLearn, practice: viewPractice, you: viewYou };
+    const screen = h('main', { class: 'screen' }); views[tab](screen);
+    const tabs = h('nav', { class: 'tabs', 'aria-label': 'Sections' }, [['feed', 'Feed'], ['explore', 'Explore'], ['learn', 'Learn'], ['practice', 'Practice'], ['you', 'You']].map(([k, label]) =>
+      h('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { scrollMem[tab] = window.scrollY; tab = k; renderMain(); window.scrollTo(0, scrollMem[k] || 0); } }, icon(k), label)));
+    app.replaceChildren(screen, tabs); app.dataset.tab = tab;
+    if (prevTab === tab) window.scrollTo(0, scrollMem[tab] || 0);
+  }
+  function streakPill() {
+    const t = today(), n = E.currentStreak(S, t), safe = S.streak.last === t;
+    if (!n) return h('span', { class: 'pill' }, 'No streak yet');
+    return h('span', { class: 'pill' + (safe ? ' win' : '') }, `${n}-day streak`);
+  }
+  function pageHead(main, sub) { return [h('div', { class: 'head' }, markEl(), streakPill()), h('h1', { class: 't-main pagehead' }, main), sub ? h('p', { class: 't-sub' }, sub) : null]; }
+  const evening = () => { const hr = new Date().getHours(); return hr >= 17 || hr < 4; };
+
+  /* ---------- piece cards ---------- */
+  function sourceName(id) { return (LIB.sources[id] || { name: id }).name; }
+  function pieceMeta(p) { return [p.type === 'article' ? 'Article' : 'Video', (p.mins || 1) + ' min', sourceName(p.source)].join(' · '); }
+  function thumb(p) {
+    if (p.type === 'article') return h('div', { class: 'thumb article' }, h('p', { class: 't-title' }, sourceName(p.source)));
+    return h('img', { class: 'thumb', src: `https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg`, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
+  }
+  function pieceCard(p, opts) {
+    const st = S.pieces[p.id], done = st && st.status === 'done', skipped = st && st.status === 'skipped', active = S.active === p.id && !done;
+    const why = opts && opts.why ? opts.why(p) : null;
+    return h('button', { class: 'card piece' + (done || skipped ? ' done' : ''), onclick: () => openPiece(p.id, opts && opts.lane) },
+      thumb(p),
+      done ? h('span', { class: 'state tag win' }, 'Done') : skipped ? h('span', { class: 'state tag' }, 'Skipped') : active ? h('span', { class: 'state tag' }, 'In progress') : null,
+      h('div', { class: 'body' }, h('p', { class: 't-body', style: 'font-weight:500' }, p.title), h('p', { class: 't-cap' }, pieceMeta(p) + (why ? ' · ' + why : '')), h('p', { class: 't-body gap-8', style: 'color:var(--text2);font-size:15px;line-height:22px' }, p.summary)));
+  }
+
+  /* ---------- Feed ---------- */
+  function viewFeed(root) {
+    const t = today(), fv = E.feedView(LIB, S, t, 'feed'), list = fv.today, n = list.length;
+    const doneN = list.filter((p) => E.finished(S, p.id)).length, allDone = n > 0 && doneN === n;
+    root.append(...pageHead(evening() ? 'Tonight’s feed' : 'Today’s feed', n ? `${titleCase(E.word(n))} pieces, then you’re done` : 'Nothing new today'));
+    root.append(h('div', { class: 'meta-row' }, h('p', { class: 't-cap' }, `Today · ${doneN} of ${n}`), h('p', { class: 't-cap' }, `${S.pointsByDay[t] || 0} points today`)),
+      h('div', { class: 'bar' + (allDone ? ' win' : ''), role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': doneN }, h('i', { style: `width:${n ? (doneN / n) * 100 : 0}%` })));
+    if (allDone) root.append(h('div', { class: 'card gap-24 center', style: 'padding:24px 16px' }, markEl('mark-big blink'), h('p', { class: 't-title gap-16' }, 'That’s your lot'), h('p', { class: 't-body gap-8' }, evening() ? 'That’s your lot for tonight. Sleep on it.' : 'That’s your lot for today. Go and do something else for a bit.'), h('p', { class: 't-cap gap-12' }, 'Explore has more if you’re still curious.')));
+    if (n < E.FEED_N) root.append(h('p', { class: 't-cap gap-16' }, 'This is the starter library, so there are fewer than fifteen today. The weekly update brings the full fifteen.'));
+    root.append(h('div', { class: 'list' }, list.map((p) => pieceCard(p, { lane: 'feed' }))));
+    if (fv.earlier.length) root.append(h('h2', { class: 't-title section-label' }, 'Earlier this week'), h('p', { class: 't-cap gap-8' }, 'Unwatched pieces stay for seven days.'), h('div', { class: 'list' }, fv.earlier.map((p) => pieceCard(p, { lane: 'feed' }))));
+    if (!n && !fv.earlier.length) root.append(h('div', { class: 'card empty gap-24' }, h('p', { class: 't-body' }, 'You’ve finished everything in the library. The next update brings more.')));
+  }
+  /* ---------- Explore ---------- */
+  function viewExplore(root) {
+    const t = today(), d = S.days[t], fv = E.feedView(LIB, S, t, 'explore'), n = fv.today.length;
+    const liked = (p) => { const top = p.topics.find((x) => (S.prefs.topics[x] | 0) >= 1); return top ? 'You like ' + (LIB.topics.find((x) => x.id === top) || {}).name : null; };
+    root.append(...pageHead('Explore', n ? `${titleCase(E.word(n))} pieces to stretch you` : 'Nothing new today'));
+    root.append(h('p', { class: 't-body gap-24' }, 'From creators you don’t follow yet, matched to your interests. A couple each day reach a little further, into neighbouring subjects.'));
+    root.append(h('div', { class: 'list' }, fv.today.map((p) => pieceCard(p, { lane: 'explore', why: (x) => (d.stretch || []).includes(x.id) ? 'A stretch' : liked(x) }))));
+    if (fv.earlier.length) root.append(h('h2', { class: 't-title section-label' }, 'Earlier this week'), h('div', { class: 'list' }, fv.earlier.map((p) => pieceCard(p, { lane: 'explore' }))));
+  }
+
+  /* ---------- a piece: watch or read, then questions ---------- */
+  function openPiece(id, lane) {
+    const p = BY.get(id); if (!p) return;
+    if (!E.finished(S, id) && S.active && S.active !== id && !E.finished(S, S.active) && BY.get(S.active)) return gateSheet(S.active, id, lane);
+    if (!E.finished(S, id)) { S.active = id; S.pieces[id] = Object.assign({ status: 'active', opened: Date.now() }, S.pieces[id] || {}); save(); }
+    openOverlay((inner) => renderPiece(inner, p, lane));
+  }
+  function gateSheet(activeId, wantedId, lane) {
+    const a = BY.get(activeId);
+    openSheet((sh, close) => sh.append(
+      h('h2', { class: 't-title' }, 'One thing at a time'),
+      h('p', { class: 't-body gap-8' }, `You’ve started “${a.title}”. Answer its questions first, then the next piece is yours.`),
+      h('button', { class: 'btn gap-24', onclick: () => { close(); openPiece(activeId, lane); } }, 'Back to it'),
+      h('button', { class: 'btn quiet gap-12', onclick: () => { close(); skipPiece(activeId); openPiece(wantedId, lane); } }, 'Not for me: skip it')));
+  }
+  function skipPiece(id) {
+    S.pieces[id] = Object.assign(S.pieces[id] || {}, { status: 'skipped', done: Date.now() }); if (S.active === id) S.active = null;
+    /* Skipping is a signal: ease off that piece's topics a little. Your own interest settings are left alone. */
+    const pen = (S.prefs.penalty = S.prefs.penalty || {}); (BY.get(id) || { topics: [] }).topics.forEach((t) => { pen[t] = Math.min(2, (pen[t] || 0) + 0.4); });
+    save();
+  }
+  function player(yt, title) {
+    const box = h('div', { class: 'player' });
+    const btn = h('button', { 'aria-label': 'Play ' + title, onclick: () => {
+      const f = h('iframe', { src: `https://www.youtube-nocookie.com/embed/${yt}?playsinline=1&rel=0&modestbranding=1&autoplay=1`, title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
+      box.replaceChildren(f);
+    } }, h('img', { src: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`, alt: '', referrerpolicy: 'no-referrer' }), h('span', { class: 'play', html: '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>' }));
+    box.append(btn); return h('div', null, box, h('p', { class: 't-cap gap-8' }, 'Adverts inside the video are the creator’s. ', h('a', { href: `https://www.youtube.com/watch?v=${yt}`, target: '_blank', rel: 'noopener noreferrer' }, 'Open in YouTube')));
+  }
+  function sourceCard(id, open) {
+    const s = LIB.sources[id]; if (!s) return null;
+    return h('details', { class: 'card src', open: open || null }, h('summary', null, h('span', { class: 't-title' }, 'About this source'), icon('chev')),
+      h('dl', null, h('dt', null, 'Who’s behind it'), h('dd', null, s.who), h('dt', null, 'Who pays for it'), h('dd', null, s.funding), h('dt', null, 'Where it leans'), h('dd', null, s.lean), h('dt', null, 'Bear in mind'), h('dd', null, s.note), h('dt', null, 'Based in'), h('dd', null, s.origin)));
+  }
+  function renderPiece(inner, p, lane) {
+    const st = S.pieces[p.id] || {};
+    const back = () => closeOverlay();
+    inner.append(topbar(lane === 'explore' ? 'Explore' : 'Feed', back));
+    inner.append(h('p', { class: 't-cap gap-16' }, pieceMeta(p)), h('h1', { class: 't-body gap-8', style: 'font-weight:500' }, p.title));
+    if (p.type === 'article') inner.append(h('div', { class: 'card gap-16' }, h('p', { class: 't-body' }, p.summary), h('a', { class: 'btn ghost gap-16', href: p.url, target: '_blank', rel: 'noopener noreferrer' }, 'Read it on ' + sourceName(p.source), icon('ext'))));
+    else inner.append(player(p.yt, p.title), h('p', { class: 't-body gap-16' }, p.summary));
+    inner.append(sourceCard(p.source));
+    const qhost = h('div'); inner.append(qhost);
+    if (st.status === 'done') {
+      qhost.append(h('div', { class: 'card gap-24' }, h('p', { class: 't-title' }, 'Answered'), h('p', { class: 't-body gap-8' }, `You scored ${st.score || 0} of ${st.max || 0} on this one. Anything you missed comes back in Practice.`)));
+      return;
+    }
+    if (st.status === 'skipped') { qhost.append(h('p', { class: 't-cap gap-24' }, 'You skipped this one.')); return; }
+    const startQ = h('button', { class: 'btn gap-24', onclick: () => { startQ.remove(); skip.remove(); runQuestions(qhost, p.questions, { prefix: p.id, kind: 'piece', ref: p.id, onFinish: (r) => finishPiece(p, r, qhost) }); } }, p.type === 'article' ? 'I’ve read it: ask me' : 'I’ve watched it: ask me');
+    const skip = h('button', { class: 'link', style: 'display:block;margin:8px auto 0', onclick: () => { skipPiece(p.id); closeOverlay(); toast('Skipped. Fewer like that from now on.'); } }, 'Not for me: skip it');
+    qhost.append(startQ, skip);
+  }
+  function finishPiece(p, r, host) {
+    const t = today(); addPoints(5); const pen = S.prefs.penalty || {}; p.topics.forEach((x) => { if (pen[x]) pen[x] = Math.max(0, pen[x] - 0.2); });
+    S.pieces[p.id] = Object.assign(S.pieces[p.id] || {}, { status: 'done', done: Date.now(), score: r.right, max: r.max }); if (S.active === p.id) S.active = null;
+    const d = S.days[t] || {}, left = (d.feed || []).filter((i) => !E.finished(S, i)).length, isFeed = (d.feed || []).includes(p.id);
+    save();
+    host.append(h('div', { class: 'donebox' }, isFeed && !left ? markEl('mark-big blink') : null,
+      h('p', { class: 'points' }, `${r.right} of ${r.max}`), h('p', { class: 'gap-12' }, h('span', { class: 'ptswin' }, `+${r.points + 5} points`)),
+      h('p', { class: 't-body gap-16' }, isFeed && !left ? (evening() ? 'That’s your lot for tonight. Sleep on it.' : 'That’s your lot for today.') : r.right === r.max ? 'All of them. Nicely done.' : 'Anything you missed will come back in Practice.'),
+      h('button', { class: 'btn gap-24', onclick: () => closeOverlay() }, isFeed ? 'Back to the feed' : 'Back')));
+  }
+
+  /* ---------- questions: a conversation, not an exam ---------- */
+  function qId(prefix, i, pool) { return `${prefix}#${pool || 'q'}${i}`; }
+  function runQuestions(host, questions, opts) {
+    const qs = questions.map((q, i) => ({ q, id: opts.ids ? opts.ids[i] : qId(opts.prefix, i) }));
+    let i = 0; const res = { right: 0, max: 0, points: 0 };
+    const pointsFor = (g, type) => opts.kind === 'review' ? [1, 2, 3][g] : type === 'recall' ? [0, 5, 10][g] : g === 2 ? 10 : 0;
+    function next() {
+      if (i >= qs.length) { opts.onFinish(res); return; }
+      const { q, id } = qs[i]; i++;
+      const card = h('section', { class: 'qcard', 'aria-live': 'polite' }, h('div', { class: 'qcount' }, h('p', { class: 't-cap' }, qs.length > 1 ? `Question ${i} of ${qs.length}` : 'Question'), opts.label ? h('p', { class: 't-cap' }, opts.label) : null), h('p', { class: 'qtext' }, q.q));
+      host.append(card); setTimeout(() => card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 60);
+      const after = (g, extra) => {
+        if (q.type !== 'opinion') { res.max++; if (g === 2) res.right++; const pts = pointsFor(g, q.type); res.points += pts; addPoints(pts); S.cards[id] = Object.assign(E.schedule(S.cards[id], g, today()), { kind: 'q', ref: opts.ref }); }
+        else { res.points += 5; addPoints(5); }
+        save();
+        if (extra) card.append(extra);
+        card.append(h('button', { class: 'btn gap-16', onclick: (e) => { e.currentTarget.remove(); next(); } }, i < qs.length ? 'Next' : 'Finish'));
+      };
+      ({ mc: askMC, word: askWord, recall: askRecall, opinion: askOpinion })[q.type](card, q, id, after, opts);
+    }
+    next();
+  }
+  function feedbackRight(text, explain) { return h('p', { class: 'feedback' }, h('b', null, text + ' '), explain || ''); }
+  function askMC(card, q, id, after, ctx) {
+    /* Fresh order on review days, so you remember the answer, not its position. */
+    const r = E.rng(id + (ctx && (ctx.kind === 'review' || ctx.kind === 'retest') ? today() : '')), order = E.shuffle(q.options.map((_, k) => k), r), opts = h('div', { class: 'opts' });
+    order.forEach((k) => opts.append(h('button', { class: 'opt', 'data-k': k, onclick: (e) => {
+      const chosen = +e.currentTarget.dataset.k, ok = chosen === q.answer;
+      opts.querySelectorAll('.opt').forEach((b) => { b.disabled = true; const kk = +b.dataset.k; if (kk === chosen) b.classList.add(ok ? 'right' : 'wrong'); else if (kk === q.answer) b.style.borderColor = 'var(--brand)', b.style.borderWidth = '1.5px'; else b.classList.add('dim'); });
+      const ans = q.options[q.answer], says = (q.explain || '').toLowerCase().startsWith(ans.toLowerCase().slice(0, 8));
+      after(ok ? 2 : 0, ok ? feedbackRight('That’s it.', q.explain) : h('p', { class: 'feedback' }, h('b', null, 'Not quite. '), says ? '' : `The answer is “${ans}”. `, q.explain || ''));
+    } }, q.options[k])));
+    card.append(opts);
+  }
+  function askWord(card, q, id, after) {
+    const inp = h('input', { class: 'input', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'Type your answer', 'aria-label': 'Your answer' });
+    const go = h('button', { class: 'btn gap-12' }, 'Check'), idk = h('button', { class: 'link' }, 'I don’t know');
+    const mark = (val) => {
+      inp.disabled = true; go.remove(); idk.remove(); const c = E.checkWord(val, q.answers), canon = q.answers[0];
+      if (c.ok) { inp.style.background = 'var(--reward)'; inp.style.color = 'var(--onreward)'; inp.style.borderColor = 'var(--reward)'; }
+      else { inp.style.border = '1.5px dashed var(--text2)'; }
+      const says = (q.explain || '').toLowerCase().startsWith(canon.toLowerCase());
+      after(c.ok ? 2 : 0, c.ok ? feedbackRight(c.close ? `Close enough: it’s spelt “${canon}”.` : 'That’s it.', q.explain) : h('p', { class: 'feedback' }, h('b', null, 'Not quite. '), says ? '' : `The answer is “${canon}”. `, q.explain || ''));
+    };
+    go.addEventListener('click', () => { if (inp.value.trim()) mark(inp.value); else inp.focus(); });
+    idk.addEventListener('click', () => mark(''));
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && inp.value.trim()) mark(inp.value); });
+    card.append(h('div', { class: 'gap-16' }, inp), go, idk);
+  }
+  function highlight(model, hits) {
+    let html = model.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    hits.forEach((k) => { const re = new RegExp('(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\p{L}-]*)', 'giu'); html = html.replace(re, '<mark>$1</mark>'); });
+    return html;
+  }
+  function askRecall(card, q, id, after) {
+    const ta = h('textarea', { class: 'input', placeholder: 'Type it, or just say it in your head', 'aria-label': 'Your answer' });
+    const show = h('button', { class: 'btn ghost gap-12' }, 'Show the answer');
+    show.addEventListener('click', () => {
+      show.remove(); ta.readOnly = true; const hits = E.keywordHits(ta.value, q.keywords);
+      const grade = h('div', { class: 'grade' });
+      card.append(h('p', { class: 't-cap gap-16' }, 'The answer'), h('div', { class: 'model', html: highlight(q.model, hits) }),
+        ta.value.trim() ? h('p', { class: 't-cap gap-8' }, hits.length ? `You mentioned: ${hits.join(', ')}.` : 'None of the key words turned up, but you may have said it differently.') : null,
+        h('p', { class: 't-body gap-16' }, 'How did you do? Be honest; nobody’s checking.'), grade);
+      [['Missed it', 0], ['Nearly', 1], ['Got it', 2]].forEach(([label, g]) => grade.append(h('button', { class: 'btn quiet', onclick: () => { grade.querySelectorAll('button').forEach((b) => (b.disabled = true)); grade.children[g].classList.remove('quiet'); grade.children[g].style.opacity = '1';
+        after(g, h('p', { class: 'feedback' }, g === 2 ? h('b', null, 'That’s it.') : g === 1 ? 'Nearly is worth a lot. It’ll come back in a few days.' : 'No harm done. It’ll come back tomorrow, when it counts.')); } }, label)));
+    });
+    card.append(h('div', { class: 'gap-16' }, ta), show);
+  }
+  function askOpinion(card, q, id, after, opts) {
+    const pick = {}; const mk = (key, items) => { const w = h('div', { class: 'chips', role: 'group' }); items.forEach(([v, l]) => w.append(h('button', { class: 'chip', 'aria-pressed': 'false', onclick: (e) => { pick[key] = v; w.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === e.currentTarget)); if (key === 'agree') wv.hidden = v !== 'disagree'; } }, l))); return w; };
+    const wv = h('div', { hidden: true }, h('p', { class: 't-body gap-16' }, 'When you disagree, is it with the evidence and reasoning, or with the outlook behind it?'),
+      mk('worldview', [['evidence', 'The evidence'], ['reasoning', 'The reasoning'], ['outlook', 'The outlook'], ['unsure', 'Not sure yet']]));
+    const ta = h('textarea', { class: 'input', placeholder: 'Your thoughts (optional)', 'aria-label': 'Your thoughts' });
+    const go = h('button', { class: 'btn gap-16', onclick: () => {
+      go.remove(); card.querySelectorAll('button.chip').forEach((b) => (b.disabled = true)); ta.readOnly = true;
+      S.journal.unshift({ at: Date.now(), ref: opts.ref, kind: opts.kind, q: q.q, liked: pick.liked || null, agree: pick.agree || null, worldview: pick.agree === 'disagree' ? pick.worldview || null : null, text: ta.value.trim() });
+      after(null, h('p', { class: 'feedback' }, 'Saved to your journal, in You.'));
+    } }, 'Save my thoughts');
+    card.append(h('p', { class: 't-cap gap-16' }, 'Did you like it?'), mk('liked', [['liked', 'Liked it'], ['mixed', 'Mixed'], ['disliked', 'Didn’t like it']]),
+      h('p', { class: 't-cap gap-16' }, 'Do you agree with it?'), mk('agree', [['agree', 'Agree'], ['unsure', 'Not sure'], ['disagree', 'Disagree']]), wv, h('div', { class: 'gap-16' }, ta), go);
+  }
+
+  /* ---------- Learn ---------- */
+  function lessonById(id) { return LIB.learn.find((l) => l.id === id); }
+  function viewLearn(root) {
+    const t = today(), L = lessonById(S.days[t].learn), st = S.learn[L.id] || {};
+    const doneToday = st.quizDone && E.dayKey(new Date(st.quizDone)) === t;
+    root.append(...pageHead('Daily Learn', 'One new idea a day'));
+    const steps = [['Read', 'A short introduction', st.read], ['Watch', L.link.kind === 'article' ? 'An essay' : 'A video', st.watched], ['Questions', 'About five minutes', st.quizDone]];
+    root.append(h('div', { class: 'card gap-24' },
+      h('p', { class: 't-cap' }, E.niceDate(t)), h('h2', { class: 't-title gap-8' }, L.title), h('p', { class: 't-body gap-8' }, L.concept),
+      h('div', { class: 'gap-16' }, steps.map(([a, b, ok]) => h('div', { class: 'kv' }, h('span', null, a, h('span', { class: 't-cap' }, ' · ' + b)), h('span', { class: ok ? 'tag win' : 'tag' }, ok ? 'Done' : 'To do')))),
+      doneToday ? h('p', { class: 't-body gap-16' }, `You scored ${st.score} of ${st.max}. `, `That’s day ${E.currentStreak(S, t)} of your streak.`) : h('p', { class: 't-cap gap-16' }, 'About fifteen minutes: a short read, a video, then a few questions. Finishing the questions keeps your streak going.'),
+      h('button', { class: 'btn gap-16', onclick: () => openLesson(L, doneToday ? 'retest' : null) }, doneToday ? 'Test yourself again' : st.read ? 'Carry on' : 'Start')));
+    const earlier = LIB.learn.filter((l) => l.id !== L.id && S.learn[l.id] && S.learn[l.id].quizDone);
+    if (earlier.length) root.append(h('h2', { class: 't-title section-label' }, 'Earlier ideas'), h('div', { class: 'list' }, earlier.map((l) => h('button', { class: 'card', onclick: () => openLesson(l, 'retest') }, h('p', { class: 't-body', style: 'font-weight:500' }, l.title), h('p', { class: 't-cap gap-8' }, 'Retest yourself · last score ' + S.learn[l.id].score + ' of ' + S.learn[l.id].max)))));
+    root.append(h('p', { class: 't-cap gap-24' }, 'Tomorrow: something new.'));
+  }
+  function openLesson(L, mode) {
+    const st = (S.learn[L.id] = S.learn[L.id] || {});
+    openOverlay((inner) => {
+      const bar = topbar('Daily Learn', () => closeOverlay()); inner.append(bar);
+      const body = h('div'); inner.append(body);
+      const stage = mode === 'retest' ? 'retest' : !st.read ? 'read' : !st.watched ? 'watch' : 'quiz';
+      ({ read: read, watch: watch, quiz: quiz, retest: retest })[stage]();
+      function read() {
+        body.replaceChildren(h('h1', { class: 't-main gap-16' }, L.title), h('p', { class: 't-sub' }, 'Today’s idea'),
+          h('div', { class: 'card gap-32' }, h('p', { class: 't-title' }, 'In a sentence'), h('p', { class: 't-body gap-8' }, L.concept)),
+          h('div', { class: 'gap-32' }, L.intro.map((para) => h('p', { class: 't-body' }, para))),
+          h('button', { class: 'btn gap-32', onclick: () => { st.read = Date.now(); save(); watch(); } }, L.link.kind === 'article' ? 'Next: the essay' : 'Next: the video'));
+        inner.parentElement.scrollTop = 0;
+      }
+      function watch() {
+        const k = L.link;
+        body.replaceChildren(h('h1', { class: 't-main gap-16' }, L.title), h('p', { class: 't-sub' }, k.kind === 'article' ? 'Read the essay' : 'Watch the video'),
+          h('p', { class: 't-cap gap-32' }, `${k.by} · ${k.mins} min`), h('p', { class: 't-body gap-8', style: 'font-weight:500' }, k.title),
+          k.kind === 'article' ? h('a', { class: 'btn ghost gap-16', href: k.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open the essay', icon('ext')) : player(k.yt, k.title),
+          sourceCard(k.source),
+          h('button', { class: 'btn gap-32', onclick: () => { st.watched = Date.now(); save(); quiz(); } }, k.kind === 'article' ? 'I’ve read it: on to the questions' : 'I’ve watched it: on to the questions'));
+        inner.parentElement.scrollTop = 0;
+      }
+      function quiz() {
+        const host = h('div');
+        body.replaceChildren(h('h1', { class: 't-main gap-16' }, L.title), h('p', { class: 't-sub' }, 'Five minutes'), h('p', { class: 't-body gap-24' }, 'A few questions straight after, while it’s fresh. You can test yourself again later today with a different mix.'), host);
+        runQuestions(host, L.quiz, { prefix: L.id, kind: 'learn', ref: L.id, onFinish: (r) => {
+          const t = today(); st.quizDone = Date.now(); st.score = r.right; st.max = r.max; addPoints(30);
+          const bumped = E.bumpStreak(S, t), n = E.currentStreak(S, t), bonus = bumped ? Math.min(n, 10) * 5 : 0; addPoints(bonus); save();
+          host.append(h('div', { class: 'donebox' }, markEl('mark-big blink'), h('p', { class: 'points gap-16' }, `${r.right} of ${r.max}`),
+            h('p', { class: 'gap-12' }, h('span', { class: 'ptswin' }, `+${r.points + 30 + bonus} points`), ' ', h('span', { class: 'pill win' }, `${n}-day streak`)),
+            h('p', { class: 't-body gap-16' }, n > 1 ? `Day ${n}. Come back later and test yourself again; it helps more than you’d think.` : 'Day one. Come back later and test yourself again; it helps more than you’d think.'),
+            h('button', { class: 'btn gap-24', onclick: () => closeOverlay() }, 'Done')));
+        } });
+      }
+      function retest() {
+        const r = E.rng(L.id + Date.now()), base = L.quiz.map((q, i) => [q, qId(L.id, i)]).filter(([q]) => q.type !== 'opinion');
+        const picks = E.shuffle(base, r).slice(0, 3).concat(L.retest.map((q, i) => [q, qId(L.id, i, 'r')]));
+        const mix = E.shuffle(picks, r), host = h('div');
+        body.replaceChildren(h('h1', { class: 't-main gap-16' }, L.title), h('p', { class: 't-sub' }, 'Test yourself again'), h('p', { class: 't-body gap-24' }, 'Some of the same questions, some new ones. Pulling it back out again is what makes it stick.'), host);
+        runQuestions(host, mix.map((x) => x[0]), { ids: mix.map((x) => x[1]), kind: 'retest', ref: L.id, onFinish: (res) => {
+          addPoints(10); (st.retests = st.retests || []).push({ at: Date.now(), score: res.right, max: res.max }); save();
+          host.append(h('div', { class: 'donebox' }, h('p', { class: 'points' }, `${res.right} of ${res.max}`), h('p', { class: 'gap-12' }, h('span', { class: 'ptswin' }, `+${res.points + 10} points`)), h('button', { class: 'btn gap-24', onclick: () => closeOverlay() }, 'Done')));
+        } });
+      }
+    });
+  }
+
+  /* ---------- Practice ---------- */
+  const P = () => LIB.practice;
+  function findItem(id) {
+    const pr = P();
+    if (id.startsWith('ph-')) return { kind: 'ph', item: pr.phrases.find((x) => x.id === id) };
+    if (id.startsWith('w-')) return { kind: 'w', item: pr.words.find((x) => x.id === id) };
+    if (id.startsWith('ar-')) return { kind: 'ar', item: pr.arguing.find((x) => x.id === id) };
+    if (id.startsWith('ps-') || id.startsWith('po-')) return { kind: 'ps', item: pr.passages.find((x) => x.id === id) };
+    const [ref, tail] = id.split('#'); if (!tail) return null; const pool = tail[0], i = +tail.slice(1);
+    const piece = BY.get(ref); if (piece) return { kind: 'q', item: piece.questions[i], ref, label: sourceName(piece.source) };
+    const L = lessonById(ref); if (L) return { kind: 'q', item: (pool === 'r' ? L.retest : L.quiz)[i], ref, label: 'Daily Learn' };
+    return null;
+  }
+  function langOf(code) { return P().languages.find((l) => l.code === code); }
+  function speak(text, code) {
+    const L = langOf(code); if (!('speechSynthesis' in window)) return toast('This phone can’t read aloud here.');
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, '').replace(/…/g, '')); u.lang = L ? L.speech : code; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find((x) => x.lang.replace('_', '-').toLowerCase().startsWith((L ? L.speech : code).slice(0, 2).toLowerCase())); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  const speakBtn = (text, code) => h('button', { class: 'iconbtn', 'aria-label': 'Hear it', onclick: (e) => { e.stopPropagation(); speak(text, code); } }, icon('speak'));
+  function nativeEl(text, code, cls) { const L = langOf(code); return h('p', { class: 'native ' + (cls || ''), lang: code, dir: L && L.dir === 'rtl' ? 'rtl' : null }, text); }
+  function viewPractice(root) {
+    const t = today(), q = E.practiceQueue(LIB, S, t), fresh = q.filter((x) => x.fresh).length, due = q.length - fresh;
+    root.append(...pageHead('Practice', 'A few minutes, every day'));
+    root.append(h('div', { class: 'card gap-24' },
+      h('p', { class: 't-title' }, 'Today'),
+      q.length ? h('p', { class: 't-body gap-8' }, !due ? `${titleCase(E.num(fresh))} new ${fresh === 1 ? 'card' : 'cards'}.` : !fresh ? `${titleCase(E.num(due))} ${due === 1 ? 'card' : 'cards'} to review.` : `${titleCase(E.num(q.length))} cards: ${E.num(due)} to review and ${E.num(fresh)} new.`) : h('p', { class: 't-body gap-8' }, 'Done for today. Come back tomorrow.'),
+      h('p', { class: 't-cap gap-8' }, 'Questions you missed, phrases, words and a passage to learn by heart. Each one comes back just before you’d forget it.'),
+      q.length ? h('button', { class: 'btn gap-16', onclick: () => openPractice(q) }, 'Start practice') : null));
+    const pr = P();
+    root.append(h('h2', { class: 't-title section-label' }, 'Phrases'), h('div', { class: 'card gap-16' }, pr.languages.map((L) => {
+      const all = pr.phrases.filter((p) => p.lang === L.code), known = all.filter((p) => S.cards[p.id] && S.cards[p.id].reps > 0).length, off = S.prefs.langs[L.code] === false;
+      return h('button', { class: 'row', style: 'width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer', onclick: () => phraseSheet(L) },
+        h('span', { class: 'grow' }, h('span', { class: 't-body' }, L.name), h('span', { class: 't-cap', style: 'display:block' }, off ? 'Paused' : `${known} of ${all.length} practised`)), icon('chev'));
+    })));
+    root.append(h('h2', { class: 't-title section-label' }, 'When you need it'), h('p', { class: 't-cap gap-8' }, 'Verses, poems and phrases for a particular moment.'),
+      h('div', { class: 'chips' }, pr.situations.filter((s) => pr.passages.some((p) => p.tags.includes(s.id)) || pr.phrases.some((p) => p.tags.includes(s.id))).map((s) => h('button', { class: 'chip', onclick: () => situationSheet(s) }, s.name))));
+    root.append(h('h2', { class: 't-title section-label' }, 'Learn by heart'), h('div', { class: 'card gap-16' }, pr.passages.map((p) => {
+      const c = S.cards[p.id], stage = c ? Math.min(c.stage || 0, 5) : null;
+      return h('button', { class: 'row', style: 'width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer', onclick: () => passageSheet(p) },
+        h('span', { class: 'grow' }, h('span', { class: 't-body' }, p.source.split(',')[0].split('(')[0].trim()), h('span', { class: 't-cap', style: 'display:block' }, p.tradition + ' · ' + (stage == null ? 'Not started' : stage >= 5 ? 'Learnt' : stage === 0 ? 'Reading it through' : `Stage ${stage} of 4`))),
+        stage >= 5 ? h('span', { class: 'tag win' }, 'Learnt') : icon('chev'));
+    })));
+    root.append(h('h2', { class: 't-title section-label' }, 'Words and arguments'), h('div', { class: 'card gap-16' },
+      h('button', { class: 'row', style: 'width:100%;background:none;border:0;text-align:left;cursor:pointer', onclick: () => listSheet('Words', pr.words.map((w) => [w.word, w.def, w.example])) }, h('span', { class: 'grow' }, h('span', { class: 't-body' }, 'Words worth knowing'), h('span', { class: 't-cap', style: 'display:block' }, `${pr.words.filter((w) => S.cards[w.id]).length} of ${pr.words.length} met`)), icon('chev')),
+      h('button', { class: 'row', style: 'width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer', onclick: () => listSheet('Arguing well', pr.arguing.map((a) => [a.term, a.def, a.example])) }, h('span', { class: 'grow' }, h('span', { class: 't-body' }, 'Arguing well'), h('span', { class: 't-cap', style: 'display:block' }, 'Fallacies to spot, and devices to use')), icon('chev'))));
+  }
+  function phraseSheet(L) {
+    openSheet((sh) => {
+      const off = S.prefs.langs[L.code] === false;
+      sh.append(h('h2', { class: 't-title' }, L.name), L.note ? h('p', { class: 't-cap gap-8' }, L.note) : null,
+        h('button', { class: 'btn quiet gap-16', onclick: (e) => { S.prefs.langs[L.code] = off ? true : false; save(); e.currentTarget.closest('.scrim').remove(); renderMain(); toast(off ? `${L.name} is back in Practice.` : `${L.name} is paused.`); } }, off ? `Practise ${L.name} again` : `Pause ${L.name}`),
+        h('div', { class: 'gap-16' }, P().phrases.filter((p) => p.lang === L.code).map((p) => h('div', { class: 'row' }, h('div', { class: 'grow' }, h('p', { class: 't-cap' }, p.en), nativeEl(p.text, p.lang, ''), h('p', { class: 'say' }, p.say)), speakBtn(p.text, p.lang)))));
+      sh.querySelectorAll('.native').forEach((n) => (n.style.fontSize = '22px', n.style.lineHeight = '32px'));
+    });
+  }
+  function passageBlock(p) {
+    return [h('p', { class: 't-cap' }, p.tradition + ' · ' + p.source), p.original ? h('p', { class: 'native gap-12', lang: /[\u0590-\u05FF]/.test(p.original) ? 'he' : /[\u0A00-\u0A7F]/.test(p.original) ? 'pa' : 'ar', dir: /[\u0590-\u05FF\u0600-\u06FF]/.test(p.original) ? 'rtl' : null, style: 'font-size:22px;line-height:36px' }, p.original) : null,
+      p.say ? h('p', { class: 'say' }, p.say) : null, h('p', { class: 'verse gap-12' }, p.text), p.translation ? h('p', { class: 't-cap gap-8' }, 'Translation: ' + p.translation) : null];
+  }
+  function passageSheet(p) {
+    openSheet((sh, close) => {
+      const c = S.cards[p.id];
+      sh.append(...passageBlock(p), h('p', { class: 't-cap gap-16' }, 'For: ' + p.tags.map((t) => (P().situations.find((s) => s.id === t) || { name: t }).name.toLowerCase()).join('; ')),
+        !c ? h('button', { class: 'btn gap-24', onclick: () => { S.cards[p.id] = { stage: 0, due: today(), int: 0, reps: 0, introduced: false }; S.practiceNew = null; save(); close(); renderMain(); toast('Added to today’s practice.'); } }, 'Learn this one by heart') : null);
+    });
+  }
+  function situationSheet(s) {
+    openSheet((sh) => {
+      const ps = P().passages.filter((p) => p.tags.includes(s.id)), ph = P().phrases.filter((p) => p.tags.includes(s.id) && p.tags[0] !== 'numbers');
+      sh.append(h('h2', { class: 't-title' }, s.name));
+      ps.forEach((p) => sh.append(h('div', { class: 'card gap-16' }, ...passageBlock(p))));
+      if (ph.length) sh.append(h('p', { class: 't-title gap-24' }, 'In other languages'), h('div', { class: 'gap-8' }, ph.map((p) => h('div', { class: 'row' }, h('div', { class: 'grow' }, h('p', { class: 't-cap' }, langOf(p.lang).name + ' · ' + p.en), nativeEl(p.text, p.lang), h('p', { class: 'say' }, p.say)), speakBtn(p.text, p.lang)))));
+      sh.querySelectorAll('.native').forEach((n) => (n.style.fontSize = '22px', n.style.lineHeight = '32px'));
+    });
+  }
+  function listSheet(title, rows) { openSheet((sh) => sh.append(h('h2', { class: 't-title' }, title), h('div', { class: 'gap-16' }, rows.map(([a, b, c]) => h('div', { class: 'row', style: 'display:block' }, h('p', { class: 't-body', style: 'font-weight:500' }, a), h('p', { class: 't-body' }, b), h('p', { class: 't-cap gap-8' }, c)))))); }
+
+  function openPractice(queue) {
+    const t = today(); S.practiceDone[t] = S.practiceDone[t] || []; let i = 0, pts = 0;
+    openOverlay((inner) => {
+      inner.append(topbar('Practice', () => closeOverlay()));
+      const count = h('p', { class: 't-cap gap-16' }), host = h('div'); inner.append(count, host);
+      function next() {
+        if (i >= queue.length) return finish();
+        const { id, fresh } = queue[i]; const f = findItem(id); i++; count.textContent = `${i} of ${queue.length}`;
+        if (!f || !f.item) { delete S.cards[id]; return next(); }
+        host.replaceChildren(); inner.parentElement.scrollTop = 0;
+        const done = (g, isIntro) => { S.practiceDone[t].push(id); const p = isIntro ? 2 : [1, 2, 3][g]; pts += p; addPoints(p); save(); next(); };
+        if (f.kind === 'q') return reviewQ(f, id, done);
+        if (f.kind === 'ps') return passageCard(f.item, done);
+        return flipCard(f.kind, f.item, id, fresh || !(S.cards[id] && S.cards[id].introduced), done);
+      }
+      function reviewQ(f, id, done) {
+        const qh = h('div'); host.append(h('p', { class: 't-title' }, 'From ' + f.label), qh);
+        runQuestions(qh, [f.item], { ids: [id], kind: 'review', ref: f.ref, onFinish: () => { S.practiceDone[t].push(id); save(); next(); } });
+        /* runQuestions already scheduled the card and added points. */
+      }
+      function grade(id, g, extra) { S.cards[id] = Object.assign(E.schedule(S.cards[id], g, t), { introduced: true }, extra || {}); }
+      function flipCard(kind, it, id, intro, done) {
+        const L = kind === 'ph' ? langOf(it.lang) : null;
+        const front = kind === 'ph' ? { label: L.name, show: [h('p', { class: 't-title gap-8' }, it.en)], back: [nativeEl(it.text, it.lang), h('p', { class: 'say' }, it.say)] }
+          : kind === 'w' ? { label: 'A word worth knowing', show: [h('p', { class: 't-title gap-8', style: 'text-transform:none;letter-spacing:0;font-size:24px;line-height:30px' }, it.word)], back: [h('p', { class: 't-body' }, it.def), h('p', { class: 't-cap gap-8' }, it.example)] }
+          : { label: 'Arguing well', show: [h('p', { class: 't-title gap-8' }, it.term)], back: [h('p', { class: 't-body' }, it.def), h('p', { class: 't-cap gap-8' }, it.example)] };
+        const card = h('div', { class: 'flash' });
+        if (intro) {
+          card.append(h('p', { class: 't-cap' }, 'New · ' + front.label), ...front.show, h('div', { class: 'gap-16' }, ...front.back), kind === 'ph' ? h('div', { class: 'gap-12' }, speakBtn(it.text, it.lang)) : null,
+            h('p', { class: 't-cap gap-16' }, kind === 'ph' ? 'Say it out loud a couple of times. It comes back tomorrow.' : 'It comes back tomorrow.'),
+            h('button', { class: 'btn gap-16', onclick: () => { S.cards[id] = { int: 1, reps: 0, lapses: 0, due: E.addDays(t, 1), introduced: true }; done(null, true); } }, 'Got it'));
+          host.append(card); return;
+        }
+        const reps = (S.cards[id] && S.cards[id].reps) || 0, reverse = kind !== 'ps' && reps % 2 === 1;
+        const prompt = reverse ? (kind === 'ph' ? [nativeEl(it.text, it.lang), h('div', { class: 'gap-8' }, speakBtn(it.text, it.lang)), h('p', { class: 't-cap gap-8' }, 'What does it mean?')] : [...front.back, h('p', { class: 't-cap gap-8' }, kind === 'w' ? 'Which word is this?' : 'What’s it called?')])
+          : [...front.show, h('p', { class: 't-cap gap-8' }, kind === 'ph' ? `Say it in ${L.name}` : 'What does it mean?')];
+        const answer = reverse ? (kind === 'ph' ? [h('p', { class: 't-title' }, it.en), h('p', { class: 'say' }, it.say)] : front.show) : [...front.back, kind === 'ph' ? h('div', { class: 'gap-8' }, speakBtn(it.text, it.lang)) : null];
+        card.append(h('p', { class: 't-cap' }, front.label), ...prompt);
+        const reveal = h('button', { class: 'btn ghost gap-24', onclick: () => {
+          reveal.remove(); const gr = h('div', { class: 'grade' });
+          [['Missed it', 0], ['Nearly', 1], ['Got it', 2]].forEach(([l, g]) => gr.append(h('button', { class: 'btn quiet', onclick: () => { grade(id, g); done(g); } }, l)));
+          card.append(h('div', { class: 'model gap-16' }, ...answer), gr);
+        } }, 'Show the answer');
+        card.append(h('div', { style: 'flex:1' }), reveal); host.append(card);
+        if (kind === 'ph' && reverse) setTimeout(() => speak(it.text, it.lang), 250);
+      }
+      function passageCard(p, done) {
+        const c = S.cards[p.id] || { stage: 0 }, stage = c.stage || 0, card = h('div', { class: 'flash' });
+        card.append(h('p', { class: 't-cap' }, 'Learn by heart · ' + p.source));
+        if (stage === 0) {
+          card.append(...passageBlock(p).slice(1), h('p', { class: 't-cap gap-16' }, 'Read it aloud twice. Tomorrow a few words will be missing.'),
+            h('button', { class: 'btn gap-16', onclick: () => { S.cards[p.id] = { stage: 1, int: 1, reps: 0, lapses: 0, due: E.addDays(t, 1), introduced: true }; done(null, true); } }, 'Done'));
+          host.append(card); return;
+        }
+        const toks = E.clozeTokens(p.text, Math.min(stage, 4));
+        const vis = h('p', { class: 'verse cloze gap-12' }, toks.map((x) => x.first ? x.t.replace(/([\p{L}\p{N}])[\p{L}\p{N}’']*/u, (m, a) => a + '…') : x.hide ? h('span', { class: 'gapw' }, x.t) : x.t));
+        card.append(h('p', { class: 't-cap gap-8' }, stage >= 4 ? 'From memory now. Recite it, then check.' : `Stage ${stage} of 4. Recite it, filling the gaps, then check.`), stage >= 4 ? h('p', { class: 'verse gap-12' }, p.text.split(/\s+/).slice(0, 3).join(' ') + ' …') : vis);
+        const reveal = h('button', { class: 'btn ghost gap-24', onclick: () => {
+          reveal.remove(); const gr = h('div', { class: 'grade' });
+          [['Missed it', 0], ['Nearly', 1], ['Got it', 2]].forEach(([l, g]) => gr.append(h('button', { class: 'btn quiet', onclick: () => {
+            const ns = g === 2 ? Math.min(stage + 1, 5) : g === 0 ? Math.max(1, stage - 1) : stage;
+            /* While learning, a passage comes back daily; once learnt (stage 5), it spaces out like any other card. */
+            const sc = ns === 5 ? E.schedule(c, g, t) : Object.assign({}, c, { int: 1, due: E.addDays(t, 1), reps: (c.reps || 0) + 1, last: t });
+            S.cards[p.id] = Object.assign(sc, { stage: ns, introduced: true }); if (ns === 5 && stage < 5) toast('Learnt by heart. It’ll still come back now and then.'); done(g);
+          } }, l)));
+          card.append(h('div', { class: 'model gap-16' }, h('p', { class: 'verse' }, p.text)), gr);
+        } }, 'Show the full text');
+        card.append(h('div', { style: 'flex:1' }), reveal); host.append(card);
+      }
+      function finish() {
+        host.replaceChildren(h('div', { class: 'donebox' }, markEl('mark-big blink'), h('p', { class: 't-title gap-16' }, 'Practice done'), h('p', { class: 'gap-12' }, h('span', { class: 'ptswin' }, `+${pts} points`)),
+          h('p', { class: 't-body gap-16' }, 'That’s today’s practice. Little and often beats long and rare.'), h('button', { class: 'btn gap-24', onclick: () => closeOverlay() }, 'Done')));
+        count.textContent = '';
+      }
+      next();
+    });
+  }
+
+  /* ---------- You ---------- */
+  function viewYou(root) {
+    const t = today(), answered = Object.values(S.cards).filter((c) => c.kind === 'q').length;
+    const piecesDone = Object.values(S.pieces).filter((p) => p.status === 'done'), right = piecesDone.reduce((a, p) => a + (p.score || 0), 0), max = piecesDone.reduce((a, p) => a + (p.max || 0), 0);
+    root.append(h('div', { class: 'head' }, h('span'), streakPill()), h('div', { class: 'gap-24' }, lettering()));
+    root.append(h('div', { class: 'stat' }, [[S.points, 'points'], [E.currentStreak(S, t), 'day streak'], [S.streak.best || 0, 'best streak']].map(([v, l]) => h('div', { class: 'card' }, h('b', null, String(v)), h('span', { class: 't-cap' }, l)))),
+      h('div', { class: 'stat', style: 'margin-top:12px' }, [[piecesDone.length, 'pieces done'], [answered, 'questions met'], [max ? Math.round((right / max) * 100) + '%' : '–', 'right first time']].map(([v, l]) => h('div', { class: 'card' }, h('b', null, String(v)), h('span', { class: 't-cap' }, l)))));
+    // Interests
+    root.append(h('h2', { class: 't-title section-label' }, 'Your interests'), h('p', { class: 't-cap gap-8' }, 'These steer the feed and Explore from tomorrow.'),
+      h('div', { class: 'card gap-16' }, LIB.topics.map((tp) => { const v = S.prefs.topics[tp.id] == null ? 0 : S.prefs.topics[tp.id];
+        const seg = h('div', { class: 'seg gap-8', role: 'group', 'aria-label': tp.name }, [[-1, 'No'], [0, 'Neutral'], [1, 'Like'], [2, 'Love']].map(([val, l]) => h('button', { 'aria-pressed': String(v === val), onclick: (e) => { S.prefs.topics[tp.id] = val; save(); seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, l)));
+        return h('div', { class: 'row', style: 'display:block' }, h('p', { class: 't-body' }, tp.name), seg); })),
+      h('button', { class: 'link', onclick: () => renderDeck(true) }, 'Redo the swipe deck'));
+    // Sources
+    root.append(h('h2', { class: 't-title section-label' }, 'Creators and sources'), h('p', { class: 't-cap gap-8' }, 'Followed ones fill your feed; the rest turn up in Explore. Tap a name to see who’s behind it.'),
+      h('div', { class: 'card gap-16' }, Object.entries(LIB.sources).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([id, s]) => { const on = !!S.prefs.follows[id];
+        const b = h('button', { class: on ? 'pill on' : 'pill', style: 'cursor:pointer', 'aria-pressed': String(on), onclick: () => { S.prefs.follows[id] = !S.prefs.follows[id]; save(); const o = S.prefs.follows[id]; b.className = o ? 'pill on' : 'pill'; b.textContent = o ? 'Following' : 'Follow'; b.setAttribute('aria-pressed', String(o)); } }, on ? 'Following' : 'Follow');
+        return h('div', { class: 'row' }, h('button', { class: 'grow', style: 'background:none;border:0;text-align:left;padding:0;cursor:pointer', onclick: () => openSheet((sh) => sh.append(h('h2', { class: 't-title' }, s.name), h('p', { class: 't-cap gap-8' }, s.kind + ' · ' + s.origin), sourceCard(id, true))) }, h('span', { class: 't-body' }, s.name), h('span', { class: 't-cap', style: 'display:block' }, s.kind + ' · ' + s.origin)), b); })));
+    // Journal
+    root.append(h('h2', { class: 't-title section-label' }, 'Your journal'), S.journal.length ? h('div', { class: 'card gap-16' }, S.journal.slice(0, 30).map((j) => { const ref = BY.get(j.ref) || lessonById(j.ref) || {};
+      return h('div', { class: 'row', style: 'display:block' }, h('p', { class: 't-cap' }, new Date(j.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' + (ref.title || '')), h('p', { class: 't-body gap-8' }, j.q),
+        h('p', { class: 't-cap gap-8' }, [j.liked && { liked: 'Liked it', mixed: 'Mixed', disliked: 'Didn’t like it' }[j.liked], j.agree && { agree: 'Agreed', unsure: 'Not sure', disagree: 'Disagreed' }[j.agree], j.worldview && 'with the ' + { evidence: 'evidence', reasoning: 'reasoning', outlook: 'outlook', unsure: '(not sure yet)' }[j.worldview]].filter(Boolean).join(' · ')),
+        j.text ? h('p', { class: 't-body gap-8' }, '“' + j.text + '”') : null); })) : h('p', { class: 't-cap gap-8' }, 'When you share your thoughts after a piece, they’re kept here.'));
+    // Appearance
+    const th = S.prefs.theme || 'auto';
+    root.append(h('h2', { class: 't-title section-label' }, 'Appearance'), h('div', { class: 'seg gap-16', role: 'group', 'aria-label': 'Appearance' }, [['auto', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => h('button', { 'aria-pressed': String(th === v), onclick: () => { S.prefs.theme = v; save(); applyTheme(); renderMain(); } }, l))));
+    // Security and data
+    root.append(h('h2', { class: 't-title section-label' }, 'Security and backups'), h('div', { class: 'card gap-16' },
+      row('Face ID', 'Unlock with your face; the password still works.', async () => { const m = await V.meta(); if (m.face) { await V.removeFaceId(); toast('Face ID is off.'); } else { try { await V.enrolFaceId('The Thinking Cap'); toast('Face ID is on.'); } catch (e) { toast('Face ID couldn’t be set up here.'); } } }),
+      row('Change password', 'You’ll need your current one.', changePassword),
+      row('Save a backup', 'An encrypted file you can keep in Files or iCloud Drive.', exportBackup),
+      row('Restore a backup', 'Replaces what’s on this phone.', importBackup),
+      row('Lock now', 'Locks the app until you unlock it again.', async () => { await saveNow(); V.lock(); S = null; renderLock(); })));
+    // Library
+    root.append(h('h2', { class: 't-title section-label' }, 'The library'), h('div', { class: 'card gap-16' },
+      h('div', { class: 'kv' }, h('span', null, 'Version'), h('span', { class: 't-cap' }, LIB.title + ', ' + LIB.version)),
+      h('div', { class: 'kv' }, h('span', null, 'Pieces'), h('span', { class: 't-cap' }, `${LIB.pieces.length} (${LIB.pieces.filter((p) => !E.finished(S, p.id)).length} still to see)`)),
+      h('div', { class: 'kv' }, h('span', null, 'Next update due'), h('span', { class: 't-cap' }, E.niceDate(LIB.nextUpdate))),
+      h('p', { class: 't-cap gap-8' }, LIB.basis)));
+    root.append(h('h2', { class: 't-title section-label' }, 'Privacy'), h('p', { class: 't-body gap-8' }, 'Your answers, interests, streaks and journal never leave this phone, and they’re encrypted on it. The app has no accounts, adverts or analytics.'),
+      h('p', { class: 't-body' }, 'Two things do touch the internet: creators’ thumbnails load from YouTube’s image servers, and when you press play, the video plays through YouTube’s privacy-enhanced player. Links to articles open in your browser.'));
+    root.append(h('button', { class: 'btn quiet gap-32', onclick: eraseAll }, 'Erase everything on this phone'));
+    root.append(h('p', { class: 't-cap gap-16 center' }, 'The Thinking Cap · first version'));
+  }
+  function row(title, cap, fn) { return h('button', { class: 'row', style: 'width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer', onclick: fn }, h('span', { class: 'grow' }, h('span', { class: 't-body' }, title), h('span', { class: 't-cap', style: 'display:block' }, cap)), icon('chev')); }
+  function pwSheet(title, body, fields, onGo) {
+    openSheet((sh, close) => {
+      const inputs = fields.map((f) => h('input', { class: 'input', type: 'password', autocomplete: f.ac || 'current-password' })), err = h('p', { class: 't-cap gap-8', role: 'alert' });
+      sh.append(h('h2', { class: 't-title' }, title), body ? h('p', { class: 't-body gap-8' }, body) : null, ...fields.map((f, i) => h('label', { class: 'field' }, h('span', null, f.label), inputs[i])), err,
+        h('button', { class: 'btn gap-24', onclick: async () => { err.textContent = ''; try { await onGo(inputs.map((x) => x.value)); close(); } catch (e) { err.textContent = e.message || 'That didn’t work.'; } } }, title));
+    });
+  }
+  function changePassword() {
+    pwSheet('Change password', null, [{ label: 'Current password' }, { label: 'New password (at least eight characters)', ac: 'new-password' }, { label: 'New password again', ac: 'new-password' }], async ([a, b, c]) => {
+      if (!(await V.checkPassword(a))) throw new Error('That isn’t your current password.'); if (b.length < 8) throw new Error('Use at least eight characters.'); if (b !== c) throw new Error('The new ones don’t match.');
+      await V.changePassword(b); toast('Password changed.'); });
+  }
+  function exportBackup() {
+    pwSheet('Save a backup', 'Your backup is locked with your password, so it opens on any phone, but only for you.', [{ label: 'Your password' }], async ([pw]) => {
+      if (!(await V.checkPassword(pw))) throw new Error('That isn’t your password.');
+      const text = await V.exportBackup(S, pw), name = `thinking-cap-backup-${today()}.json`, file = new File([text], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'The Thinking Cap backup' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      const a = h('a', { href: URL.createObjectURL(file), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+  function importBackup() {
+    const inp = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none' });
+    inp.addEventListener('change', async () => { const f = inp.files[0]; inp.remove(); if (!f) return; const text = await f.text();
+      pwSheet('Restore a backup', 'Use the password the backup was saved with. It becomes your password on this phone.', [{ label: 'Backup password' }], async ([pw]) => { const st = await V.readBackup(text, pw); await V.restoreInto(st, pw); S = st; toast('Backup restored.'); renderMain(); }); });
+    document.body.append(inp); inp.click();
+  }
+  function eraseAll() {
+    openSheet((sh, close) => { const inp = h('input', { class: 'input', type: 'text', autocomplete: 'off', placeholder: 'erase' });
+      sh.append(h('h2', { class: 't-title' }, 'Erase everything?'), h('p', { class: 't-body gap-8' }, 'This deletes your answers, streaks, journal and settings from this phone. It can’t be undone unless you have a backup. Type “erase” to confirm.'), h('div', { class: 'gap-16' }, inp),
+        h('button', { class: 'btn gap-24', onclick: async () => { if (inp.value.trim().toLowerCase() !== 'erase') return inp.focus(); await V.erase(); S = null; close(); renderWelcome(); } }, 'Erase'), h('button', { class: 'btn quiet gap-12', onclick: close }, 'Keep everything')); });
+  }
+
+  boot();
+  window.__tc = { get state() { return S; }, get lib() { return LIB; }, E };
+})();
+</script>
+</body>
+</html>
